@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>성학 님의 AI 비서실 · 피클</title>
+  <meta name="description" content="성학 님의 AI 비서실 — 티스토리 블로그, 어린이집 대기, 네이버 포인트, 걷기·브리핑, 정기 스케줄을 한 화면에서.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#080e19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237fd4ff'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2306121f'%3E%E3%85%8E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    /* 깜빡임 방지: 첫 페인트 전에 테마를 정합니다. (localStorage 키: pickle-dashboard-theme) */
+    (function () {
+      try {
+        var t = localStorage.getItem("pickle-dashboard-theme");
+        if (t !== "light" && t !== "dark") { t = "dark"; }
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) { m.setAttribute("content", t === "light" ? "#eef3fb" : "#080e19"); }
+      } catch (e) { /* 저장소를 못 쓰면 기본 다크 */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ㅎ</div>
+        <div class="brand-text">
+          <h1>
+            <span id="brand-owner">성학 님</span>의 AI 비서실
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-pickle" id="brand-assistant">피클</span>
+          </h1>
+          <p class="brand-sub">
+            <span id="updated-date">2026년 12월 1일 (화)</span>
+            <span class="dot" aria-hidden="true">·</span>
+            마지막 업데이트 <strong id="updated-time">11:18</strong>
+          </p>
+        </div>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="라이트 모드로 전환">
+        <span class="tt-icon" id="theme-icon" aria-hidden="true">🌙</span>
+        <span class="tt-label" id="theme-label">다크</span>
+      </button>
+    </div>
+
+    <div class="kpi-strip" id="kpi-strip" role="list" aria-label="오늘의 한눈에 보기"></div>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="섹션 이동"></nav>
+  </header>
+
+  <main id="main" class="app-main">
+    <div id="status-banner" class="status-banner" role="status" hidden></div>
+    <div id="load-error" class="load-error" hidden>
+      <strong>데이터를 불러오지 못했습니다.</strong>
+      <p><code>data/dashboard.json</code>과 <code>data/fallback.js</code>가 같은 폴더 구조에 있는지 확인해 주세요.</p>
+    </div>
+
+    <section class="view" id="view-blog" data-view="blog" aria-labelledby="blog-title" hidden>
+      <header class="view-head">
+        <span class="view-icon" aria-hidden="true">🪙</span>
+        <div class="view-head-text">
+          <h2 id="blog-title">블로그</h2>
+          <p>tokenpilot.tistory.com · EZInvestDaily · 매일 07:00 자동 공개 발행</p>
+        </div>
+      </header>
+      <div class="view-body" id="body-blog"></div>
+    </section>
+
+    <section class="view" id="view-daycare" data-view="daycare" aria-labelledby="daycare-title" hidden>
+      <header class="view-head">
+        <span class="view-icon" aria-hidden="true">🏫</span>
+        <div class="view-head-text">
+          <h2 id="daycare-title">어린이집</h2>
+          <p>명일로 9곳 · 진황도로 2곳 · 매일 11:30 입소대기 현황 점검</p>
+        </div>
+      </header>
+      <div class="view-body" id="body-daycare"></div>
+    </section>
+
+    <section class="view" id="view-naver" data-view="naver" aria-labelledby="naver-title" hidden>
+      <header class="view-head">
+        <span class="view-icon" aria-hidden="true">🛍️</span>
+        <div class="view-head-text">
+          <h2 id="naver-title">네이버</h2>
+          <p>구매확정·리뷰 포인트 챙기기 · 매일 19:00 점검</p>
+        </div>
+      </header>
+      <div class="view-body" id="body-naver"></div>
+    </section>
+
+    <section class="view" id="view-health" data-view="health" aria-labelledby="health-title" hidden>
+      <header class="view-head">
+        <span class="view-icon" aria-hidden="true">🚶</span>
+        <div class="view-head-text">
+          <h2 id="health-title">브리핑 · 건강</h2>
+          <p>오늘 날씨와 8,000보 코스 · 손목닥터9988 포인트</p>
+        </div>
+      </header>
+      <div class="view-body" id="body-health"></div>
+    </section>
+
+    <section class="view" id="view-tasks" data-view="tasks" aria-labelledby="tasks-title" hidden>
+      <header class="view-head">
+        <span class="view-icon" aria-hidden="true">📌</span>
+        <div class="view-head-text">
+          <h2 id="tasks-title">할 일 &amp; 스케줄</h2>
+          <p>결정을 기다리는 안건과 매일 도는 정기 액션 5종</p>
+        </div>
+      </header>
+      <div class="view-body" id="body-tasks"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-links">
+      <h2 class="footer-title">바로가기</h2>
+      <div class="link-grid" id="link-grid"></div>
+    </div>
+    <div class="footer-meta">
+      <p id="footer-note">이 페이지는 data/dashboard.json 하나만 갱신하면 내용이 바뀌는 정적 대시보드입니다.</p>
+      <p id="footer-source"></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">이 대시보드는 JavaScript가 필요합니다. 브라우저에서 스크립트 실행을 허용해 주세요.</div>
+  </noscript>
+
+  <!-- fetch 가 막히는 환경(file://, 오프라인)에서 쓰는 동일 데이터 스냅샷 -->
+  <script src="./data/fallback.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
