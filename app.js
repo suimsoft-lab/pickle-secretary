@@ -490,7 +490,7 @@
         zeroHtml = '<div class="cell dc-num' + (room > 0 ? " room" : "") + '" data-label="0세반" title="' +
           (center.zero.classes ? center.zero.classes + "개 반" : "반 정보 없음") + '">' +
           num(center.zero.capacity) + " <small>/ " + num(center.zero.enrolled) + "</small>" +
-          (room > 0 ? '<small style="margin-left:4px">여유 ' + room + "</small>" : "") +
+          (room > 0 ? ' <small class="room-tag">여유 ' + room + "</small>" : "") +
           "</div>";
       } else {
         zeroHtml = '<div class="cell dc-num" data-label="0세반"><small>미공시</small></div>';

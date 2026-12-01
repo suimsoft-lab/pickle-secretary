@@ -66,6 +66,14 @@ html[data-theme="light"] {
     radial-gradient(700px 280px at 92% -20%, rgba(157, 178, 255, .3), transparent 70%);
   --table-head: rgba(23, 51, 96, .03);
   --track: rgba(23, 51, 96, .09);
+  /* 밝은 배경에서도 읽히도록 톤 색을 진하게 */
+  --tone-green: #0d7a53;
+  --tone-amber: #8a5c00;
+  --tone-red: #b52b2b;
+  --tone-blue: #1f5bb5;
+  --tone-violet: #5b3fb5;
+  --tone-slate: #4a5f80;
+  --tone-cyan: #0b6d8c;
 }
 
 * { box-sizing: border-box; }
@@ -670,6 +678,7 @@ html[data-theme="light"] .b-cyan { color: #0b6d8c; background: #e3f7fd; border-c
 }
 .dc-num { font-size: .84rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .dc-num small { color: var(--muted); font-size: .7rem; }
+.dc-num small.room-tag { color: var(--tone-green); font-weight: 700; margin-left: 5px; }
 .dc-num.room { color: var(--tone-green); font-weight: 700; }
 .dc-zero { display: flex; flex-direction: column; }
 .dc-wait { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
