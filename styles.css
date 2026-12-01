@@ -220,8 +220,8 @@ html[data-theme="light"] .brand-pickle { color: #06263a; }
 }
 .theme-toggle:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.tt-icon { font-size: 1rem; line-height: 1; }
-.tt-label { font-size: .82rem; font-weight: 600; }
+.tt-icon { font-size: 1rem; line-height: 1; flex: 0 0 auto; width: 18px; text-align: center; }
+.tt-label { font-size: .82rem; font-weight: 600; flex: 0 0 auto; }
 
 /* KPI ------------------------------------------------------------------- */
 .kpi-strip {
