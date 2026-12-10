@@ -6,10 +6,10 @@
     "ownerShort": "성학 님",
     "location": "서울 강동구",
     "timezone": "Asia/Seoul",
-    "updatedAt": "2026-12-11T07:50:00+09:00",
+    "updatedAt": "2026-12-11T07:41:00+09:00",
     "updatedDateLabel": "2026년 12월 11일 (금)",
-    "updatedTimeLabel": "07:50",
-    "sourceNote": "2026-12-11 07:33~07:47 직접 점검 — 티스토리 54건 · 운영 사이트 5곳(구글 검색·GA4·애드센스 포함) · 어린이집 11곳(12-10 수치)"
+    "updatedTimeLabel": "07:41",
+    "sourceNote": "2026-12-11 07:33~07:41 직접 점검 — 티스토리 54건 · 운영 사이트 5곳(구글 검색·GA4·애드센스 포함) · 어린이집 11곳(12-10 수치)"
   },
   "kpis": [
     {
@@ -331,7 +331,7 @@
       }
     ],
     "notices": [
-      "Search Console·GA4·AdSense 수치는 2026-12-11 07:25~07:47에 Google 계정으로 직접 확인했습니다. 티스토리 속성은 11-16 생성이라 성과 기간이 11/16~12/8입니다.",
+      "Search Console·GA4·AdSense 수치는 2026-12-11 07:25~07:41에 Google 계정으로 직접 확인했습니다. 티스토리 속성은 11-16 생성이라 성과 기간이 11/16~12/8입니다.",
       "AdSense: tokenpilot.tistory.com은 신청 24일째 'Getting ready', 안내 상세 없음. 같은 계정 사이트 5곳은 'Low value content' 유지입니다.",
       "GA4는 12-11 07:25 정상 로딩됐습니다(티스토리 28일 활성 151명·조회 373회, onulmaumtarot.kr 28일 활성 378명·조회 1,324회). sajulens.kr·pickmind.kr·amirer21.github.io·eu-spoon.vercel.app은 이 계정에 GA4 속성이 없습니다.",
       "Search Console은 onulmaumtarot.kr·sajulens.kr·pickmind.kr 3곳만 소유권이 확인돼 있고, amirer21.github.io는 속성은 있으나 소유권 미인증(12-11 재확인), eu-spoon.vercel.app은 속성이 없습니다.",
@@ -344,7 +344,7 @@
         "online": 5,
         "avgMs": 420
       },
-      "note": "접속 상태·응답 속도는 2026-12-11 07:33 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), Google 검색(Search Console)·방문(GA4)·애드센스 상태도 같은 날 07:25~07:47에 Google 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 Search Console 최근 3개월(9/9~12/8, 티스토리는 11/16~12/8) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다. 방문자 수는 GA4 '활성 사용자' 기준(최근 28일·7일)입니다. sajulens.kr은 페이지는 정상이나 오늘(12/11) 운세가 아직 12/10자입니다.",
+      "note": "접속 상태·응답 속도는 2026-12-11 07:33 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), Google 검색(Search Console)·방문(GA4)·애드센스 상태도 같은 날 07:25~07:41에 Google 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 Search Console 최근 3개월(9/9~12/8, 티스토리는 11/16~12/8) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다. 방문자 수는 GA4 '활성 사용자' 기준(최근 28일·7일)입니다. sajulens.kr은 페이지는 정상이나 오늘(12/11) 운세가 아직 12/10자입니다.",
       "sites": [
         {
           "id": "amirer21",
