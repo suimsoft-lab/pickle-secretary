@@ -911,6 +911,18 @@ html[data-theme="light"] .dust-badge { color: #8a5c00; background: #fdf3dd; bord
 .site-foot span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-foot a { color: var(--accent); text-decoration: none; white-space: nowrap; font-weight: 600; }
 
+/* 네이버 조회 차단 안내 --------------------------------------------------- */
+.block-note {
+  display: grid;
+  gap: 4px;
+  padding: 13px 15px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 203, 107, .34);
+  background: rgba(255, 203, 107, .09);
+}
+.block-note strong { font-size: .84rem; color: var(--tone-amber); }
+.block-note p { font-size: .79rem; color: var(--text-2); line-height: 1.6; margin: 0; }
+
 /* 바로가기 --------------------------------------------------------------- */
 .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; margin-top: 10px; }
 .link-chip {

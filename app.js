@@ -604,15 +604,24 @@
       '<span class="balance-sub">최근 적립 +' + num(earned.amount) + "원 · " + esc(earned.label) + " · " + esc(earned.date) + "</span>" +
       "</div>" +
       '<div class="card">' +
-      '<div class="card-head"><h3 class="card-title">점검 상태</h3>' + badge(naver.pendingConfirmations > 0 ? "확인 필요" : "이상 없음", naver.pendingConfirmations > 0 ? "amber" : "green") + "</div>" +
+      '<div class="card-head"><h3 class="card-title">점검 상태</h3>' +
+      badge(naver.blocked ? "조회 차단" : (naver.pendingConfirmations > 0 ? "확인 필요" : "이상 없음"),
+        naver.blocked ? "amber" : (naver.pendingConfirmations > 0 ? "amber" : "green")) + "</div>" +
       '<dl class="kv-list">' +
-      '<div class="kv"><dt>구매확정 대기</dt><dd><b>' + num(naver.pendingConfirmations) + "건</b></dd></div>" +
+      '<div class="kv"><dt>구매확정 대기</dt><dd><b>' + num(naver.pendingConfirmations) + "건</b>" +
+      (naver.blocked ? ' <span class="muted">(마지막 확인 기준)</span>' : "") + "</dd></div>" +
       '<div class="kv"><dt>마지막 점검</dt><dd>' + esc(naver.lastChecked) + "</dd></div>" +
       '<div class="kv"><dt>다음 점검</dt><dd>' + esc(naver.nextCheck) + "</dd></div>" +
       (naver.account && naver.account.id ? '<div class="kv"><dt>계정</dt><dd>' + esc(naver.account.id) + "</dd></div>" : "") +
       "</dl>" +
       (points.note ? '<p class="card-note">' + esc(points.note) + "</p>" : "") +
       "</div></div>";
+
+    if (naver.blocked) {
+      html += '<div class="block-note">' +
+        '<strong>⛔ ' + esc(naver.blocked.since) + "부터 조회 차단 · " + num(naver.blocked.days) + "일째</strong>" +
+        "<p>" + esc(naver.blocked.message) + "</p></div>";
+    }
 
     html += '<div class="card">' +
       '<div class="card-head"><h3 class="card-title">✍️ 작성 가능한 리뷰</h3>' +
