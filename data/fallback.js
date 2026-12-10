@@ -369,7 +369,7 @@ window.DASHBOARD_DATA = {
           "status": 200,
           "ms": 925,
           "content": {
-            "label": "최신 콘텐츠",
+            "label": "콘텐츠",
             "title": "2026 연말·겨울 특집 3종(결산·신년 목표·관계 정리) 노출",
             "meta": "마지막 배포 11-17 21:55",
             "url": "https://www.onulmaumtarot.kr/"
@@ -394,7 +394,7 @@ window.DASHBOARD_DATA = {
           "status": 200,
           "ms": 355,
           "content": {
-            "label": "오늘의 운세",
+            "label": "운세",
             "title": "띠별 오늘의 운세 2026년 12월 10일 (목) 반영 · 일진 무오(戊午)일",
             "meta": "매일 0시 자동 갱신 · /fortune/daily/",
             "url": "https://sajulens.kr/fortune/daily/"
@@ -419,7 +419,7 @@ window.DASHBOARD_DATA = {
           "status": 200,
           "ms": 55,
           "content": {
-            "label": "최신 콘텐츠",
+            "label": "콘텐츠",
             "title": "'2026 한 해 결산 & 나의 마무리 유형' 테스트 노출",
             "meta": "마지막 배포 11-09 23:49",
             "url": "https://pickmind.kr/"
