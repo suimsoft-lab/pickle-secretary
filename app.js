@@ -706,7 +706,7 @@
       '<div class="kv"><dt>이동</dt><dd>' + esc(indoor.access) + "</dd></div>" +
       "</dl>" +
       '<p class="card-note">' + esc(indoor.reason) + "</p>" +
-      '<p class="card-sub" style="margin-top:10px">오후 2시 이후에는 야외 코스로 8,000보를 채우는 편이 좋습니다.</p>' +
+      (indoor.advice ? '<p class="card-sub" style="margin-top:10px">' + esc(indoor.advice) + "</p>" : "") +
       "</div>";
 
     html += "</div>";
