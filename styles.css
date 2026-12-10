@@ -228,7 +228,7 @@ html[data-theme="light"] .brand-pickle { color: #06263a; }
   max-width: var(--maxw);
   margin: 22px auto 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 .kpi {
@@ -888,8 +888,8 @@ html[data-theme="light"] .dust-badge { color: #8a5c00; background: #fdf3dd; bord
 .site-id strong { display: block; font-size: .86rem; font-weight: 700; line-height: 1.35; }
 .site-host { display: inline-block; font-size: .71rem; color: var(--muted); text-decoration: none; }
 .site-host:hover { color: var(--accent); text-decoration: underline; }
-.site-row { display: grid; grid-template-columns: 56px 1fr; gap: 8px; font-size: .76rem; align-items: start; }
-.site-label { color: var(--muted); font-size: .73rem; padding-top: 1px; }
+.site-row { display: grid; grid-template-columns: 66px 1fr; gap: 8px; font-size: .76rem; align-items: start; }
+.site-label { color: var(--muted); font-size: .73rem; padding-top: 1px; white-space: nowrap; }
 .site-value { display: grid; gap: 3px; min-width: 0; }
 .site-value a { color: var(--text-2); text-decoration: none; font-weight: 600; line-height: 1.45; }
 .site-value a:hover { color: var(--accent); text-decoration: underline; }
@@ -980,6 +980,7 @@ html[data-theme="light"] .status-banner { color: #8a5c00; background: #fdf3dd; b
 
 /* 반응형 ----------------------------------------------------------------- */
 @media (max-width: 900px) {
+  .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dc-row { grid-template-columns: minmax(140px, 1.4fr) 58px 88px 88px 68px 50px 66px; gap: 8px; padding: 10px 12px; }
@@ -1017,7 +1018,7 @@ html[data-theme="light"] .status-banner { color: #8a5c00; background: #fdf3dd; b
 
   /* 어린이집: 표 → 카드 */
   .site-grid { grid-template-columns: minmax(0, 1fr); }
-  .site-row { grid-template-columns: 50px 1fr; }
+  .site-row { grid-template-columns: 58px 1fr; }
   .dc-head { display: none; }
   .dc-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
