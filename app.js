@@ -384,10 +384,61 @@
       '<span class="site-value">' + valueHtml + "</span></div>";
   }
 
+  /* 사이트 카드 안의 Google 검색 · 방문자 · 애드센스 3열 블록 */
+  function sitePerf(site) {
+    var sc = site.searchConsole || {};
+    var ga = site.analytics || {};
+    var ads = site.adsense || {};
+    var scMain, scSub, gaMain, gaSub, adsMain, adsSub;
+
+    if (sc.registered) {
+      scMain = "노출 " + num(sc.impressions) + " · 클릭 " + num(sc.clicks);
+      scSub = "색인 " + num(sc.indexed) + " · 미색인 " + num(sc.notIndexed) +
+        (sc.avgPosition != null ? " · 평균 " + esc(sc.avgPosition) + "위" : "");
+    } else {
+      scMain = '<span class="perf-off">' + esc(sc.status || "미등록") + "</span>";
+      scSub = esc(sc.note || "");
+    }
+
+    if (ga.status === "ok") {
+      gaMain = "28일 " + num(ga.activeUsers28d) + "명";
+      gaSub = "7일 " + num(ga.activeUsers7d) + "명" +
+        (ga.views28d != null ? " · 조회 " + (ga.views28dShort ? "약 " : "") + num(ga.views28d) + "회" : "");
+    } else {
+      gaMain = '<span class="perf-off">' + esc(ga.status || "미연결") + "</span>";
+      gaSub = esc(ga.note || "");
+    }
+
+    if (ads.registered) {
+      var adsStatus = ads.status || "";
+      var tone = /Getting/.test(adsStatus) ? "cyan" : (/Needs attention|Requires review/.test(adsStatus) ? "amber" : "green");
+      adsMain = badge(adsStatus, tone);
+      adsSub = [ads.detail, ads.adsTxt ? "Ads.txt " + ads.adsTxt : ""].filter(function (v) { return v; }).join(" · ");
+    } else {
+      adsMain = '<span class="perf-off">' + esc(ads.status || "미등록") + "</span>";
+      adsSub = esc(ads.note || "");
+    }
+
+    return '<div class="site-perf">' +
+      '<div class="perf-col"><span class="perf-head">🔍 구글 검색</span>' +
+      '<span class="perf-main">' + scMain + "</span>" +
+      (scSub ? '<span class="perf-sub">' + scSub + "</span>" : "") + "</div>" +
+      '<div class="perf-col"><span class="perf-head">👥 방문자</span>' +
+      '<span class="perf-main">' + gaMain + "</span>" +
+      (gaSub ? '<span class="perf-sub">' + gaSub + "</span>" : "") + "</div>" +
+      '<div class="perf-col"><span class="perf-head">💰 애드센스</span>' +
+      '<span class="perf-main">' + adsMain + "</span>" +
+      (adsSub ? '<span class="perf-sub">' + adsSub + "</span>" : "") + "</div>" +
+      "</div>";
+  }
+
   function renderWebsites(websites) {
     var sites = websites.sites || [];
     var online = sites.filter(function (site) { return site.status === 200; }).length;
     var avg = (websites.summary && websites.summary.avgMs) || 0;
+    var scOk = sites.filter(function (site) { return site.searchConsole && site.searchConsole.registered; }).length;
+    var gaOk = sites.filter(function (site) { return site.analytics && site.analytics.status === "ok"; }).length;
+    var adsOk = sites.filter(function (site) { return site.adsense && site.adsense.registered; }).length;
 
     var html = '<article class="card">' +
       '<div class="card-head"><h3 class="card-title">🌐 운영 중인 웹 · 블로그 현황</h3>' +
@@ -395,7 +446,10 @@
       '<div class="site-summary">' +
       '<span class="site-sum"><b>' + esc(sites.length) + "</b>곳 중 <b>" + esc(online) + "</b>곳 정상</span>" +
       '<span class="site-sum">평균 응답 <b>' + esc(avg) + "ms</b></span>" +
-      '<span class="site-sum">접속 상태 · 응답 속도 · 최신 콘텐츠 · GitHub 배포</span>' +
+      '<span class="site-sum">구글 검색 등록 <b>' + esc(scOk) + "/" + esc(sites.length) + "</b></span>" +
+      '<span class="site-sum">GA4 연결 <b>' + esc(gaOk) + "/" + esc(sites.length) + "</b></span>" +
+      '<span class="site-sum">애드센스 등록 <b>' + esc(adsOk) + "/" + esc(sites.length) + "</b></span>" +
+      '<span class="site-sum">접속 상태 · 최신 콘텐츠 · GitHub 배포 · 구글 검색·방문·애드센스</span>' +
       "</div>" +
       '<div class="site-grid">';
 
@@ -418,6 +472,7 @@
         "</div>" +
         siteRow(content.label || "최신 콘텐츠", contentHtml +
           '<span class="site-meta">' + esc(content.meta || "") + "</span>") +
+        sitePerf(site) +
         '<div class="site-row"><span class="site-label">GitHub</span><span class="site-value">' +
         '<span class="site-push">최근 푸시 ' + esc(gh.push || "-") + "</span>" +
         '<span class="site-meta">' + esc(gh.commit || "") + "</span>" +

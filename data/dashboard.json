@@ -92,41 +92,41 @@
       },
       {
         "label": "색인된 페이지",
-        "value": "51",
+        "value": "59",
         "unit": "건",
-        "hint": "미색인 14건 · 12-04 보고서 이후 동일",
-        "trend": "flat"
+        "hint": "미색인 14건 · 12-07 보고서 기준",
+        "trend": "up"
       },
       {
         "label": "검색 노출",
-        "value": "194",
+        "value": "208",
         "unit": "회",
-        "hint": "최근 3개월 · 클릭 1 · CTR 0.5%",
+        "hint": "최근 3개월(11/16~12/8) · 클릭 1 · CTR 0.5%",
         "trend": "up"
       },
       {
         "label": "평균 순위",
-        "value": "15.0",
+        "value": "15.4",
         "unit": "위",
-        "hint": "최근 3개월 (12-09 15.3위)",
-        "trend": "up"
+        "hint": "최근 3개월 (12-09 15.0위)",
+        "trend": "flat"
       },
       {
         "label": "GA4 활성 사용자",
-        "value": "110",
+        "value": "140",
         "unit": "명",
-        "hint": "최근 28일 · 12-07 기준 (이후 로딩 실패)",
-        "trend": "flat"
+        "hint": "최근 28일 · 12-10 23:45 기준",
+        "trend": "up"
       }
     ],
     "indexing": {
-      "indexed": 51,
+      "indexed": 59,
       "notIndexed": 14,
-      "reportUpdated": "2026-12-04",
+      "reportUpdated": "2026-12-07",
       "previous": {
         "indexed": 51,
         "notIndexed": 14,
-        "label": "12-08 ~ 12-09"
+        "label": "12-04 보고서"
       },
       "reasons": [
         {
@@ -150,15 +150,20 @@
           "count": 1
         }
       ],
-      "note": "12-04 보고서 이후 51/14로 변동이 없습니다. 사이트맵은 12-10 읽기에서 발견 60건이라 /51·/52·/53은 다음 크롤링에 반영될 차례입니다."
+      "note": "12-07 보고서에서 색인 59건·미색인 14건으로, 12-04의 51건에서 8건 늘었습니다. 미색인 사유는 대체 페이지(정규 태그) 5·발견됨-색인 안 됨 5·robots.txt 차단 2·기타 4xx 1·크롤링됨-색인 안 됨 1입니다."
     },
     "searchConsole": {
-      "period": "최근 3개월 (2026-11-16 ~ 12-06 데이터)",
+      "period": "최근 3개월 (2026-11-16 ~ 12-08 데이터)",
       "clicks": 1,
-      "impressions": 194,
+      "impressions": 208,
       "ctr": "0.5%",
-      "avgPosition": 15.0,
+      "avgPosition": 15.4,
       "topQueries": [
+        {
+          "query": "델 실적발표 시간",
+          "clicks": 1,
+          "impressions": 4
+        },
         {
           "query": "델 실적발표일",
           "clicks": 0,
@@ -175,14 +180,14 @@
           "impressions": 5
         },
         {
-          "query": "델 실적발표 시간",
-          "clicks": 1,
-          "impressions": 4
-        },
-        {
           "query": "dell 실적발표일",
           "clicks": 0,
           "impressions": 3
+        },
+        {
+          "query": "5월 연휴",
+          "clicks": 0,
+          "impressions": 2
         },
         {
           "query": "한국 5월 공휴일",
@@ -190,19 +195,25 @@
           "impressions": 2
         }
       ],
-      "note": "노출은 12-09 188 → 194로 늘고 평균 순위는 15.3 → 15.0위로 조금 올랐습니다. 클릭 1건은 11-23 별도 발행한 /23 델 실적 프리뷰 몫이고, /40~ /53 유입은 아직 데이터에 없습니다."
+      "note": "노출 194 → 208, 평균 순위 15.0 → 15.4위(12-10 23:40 조회). 클릭 1건은 11-23 델 실적 프리뷰 글 몫이고, 상위 13개 검색어 중 12개가 아직 노출 1~4회 수준입니다."
     },
     "ga4": {
       "property": "EZInvestDaily",
       "last28": {
-        "activeUsers": 110,
-        "views": 306,
+        "activeUsers": 140,
+        "views": 352,
         "sessions": null,
         "organic": null,
         "direct": null
       },
-      "last7": null,
-      "note": "12-07 기록(활성 110명 · 조회 306회)이 마지막으로 확인된 수치입니다. 12-08부터 GA4 앱이 나흘 연속 'Loading…'에서 멈춰 이후 수치는 확인하지 못했습니다. Search Console 속성 연결 권장 카드도 계속 미연결입니다."
+      "last7": {
+        "activeUsers": 54,
+        "views": 99,
+        "sessions": null,
+        "organic": null,
+        "direct": null
+      },
+      "note": "12-10 23:45 GA4 정상 로딩 확인. 최근 28일 활성 140명·조회 352회, 최근 7일 활성 54명·조회 99회입니다. GA4–Search Console 속성 연결 카드는 여전히 미연결 상태입니다."
     },
     "adsense": {
       "site": "tokenpilot.tistory.com",
@@ -210,8 +221,8 @@
       "days": 23,
       "since": "2026-11-17",
       "adsTxt": "Not applicable",
-      "updated": "2026-11-17 14:25",
-      "note": "심사 신청 후 23일째 'Getting ready'이고 Status details는 비어 있습니다. 같은 계정의 사이트 6곳(pickmind.kr·onulmaumtarot.kr·sajulens.kr·babyready.kr·naejipmaryeon.tistory.com) 상태도 12-10 확인분 그대로입니다.",
+      "updated": "2026-12-10 23:56",
+      "note": "심사 신청 후 23일째 'Getting ready'이고 Status details는 비어 있습니다. 같은 계정의 다른 사이트 (pickmind.kr·onulmaumtarot.kr·sajulens.kr·babyready.kr·naejipmaryeon.tistory.com) 상태도 12-10 23:56 확인분입니다.",
       "others": [
         {
           "site": "pickmind.kr",
@@ -235,13 +246,13 @@
           "site": "babyready.kr",
           "status": "Needs attention · Low value content",
           "adsTxt": "Not found",
-          "change": "12-03 13:55 갱신"
+          "change": "12-03 이후 동일"
         },
         {
           "site": "naejipmaryeon.tistory.com",
           "status": "Getting ready",
           "adsTxt": "Not applicable",
-          "change": "12-02 추가"
+          "change": "12-02 이후 동일"
         }
       ]
     },
@@ -296,13 +307,13 @@
       "공개 페이지 상단에 티스토리 지면 광고(12-10 '사화특별시 할인' 카드)가 계속 노출됩니다."
     ],
     "websites": {
-      "checkedAt": "2026-12-10 23:16~23:19",
+      "checkedAt": "2026-12-10 23:35~23:58",
       "summary": {
         "total": 5,
         "online": 5,
         "avgMs": 292
       },
-      "note": "HTTP 상태·응답 시간은 2026-12-10 23:16~23:19 KST에 직접 조회한 값입니다(리다이렉트 포함·1회 측정, 사이트 부하에 따라 달라집니다). GitHub 상태는 각 저장소의 최근 푸시와 Actions 실행 기록 기준입니다.",
+      "note": "접속 상태·응답 속도는 2026-12-10 23:35~23:58 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), Google 검색(Search Console)·방문(GA4)·애드센스 상태도 같은 시각에 suimsoft 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 Search Console 최근 3개월(9/9~12/8, 티스토리는 11/16~12/8) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다. 방문자 수는 GA4 '활성 사용자' 기준(최근 28일·7일)입니다.",
       "sites": [
         {
           "id": "amirer21",
@@ -327,6 +338,20 @@
             "ci": "Pages 배포 성공",
             "ciTone": "green",
             "ciAt": "2026-12-10 08:49"
+          },
+          "searchConsole": {
+            "registered": false,
+            "status": "미등록",
+            "note": "Search Console 속성 목록에 이름만 있고 소유권 확인이 안 된 상태라 성과·색인 수치를 볼 수 없습니다."
+          },
+          "analytics": {
+            "status": "미연결",
+            "note": "이 Google 계정에 GA4 속성이 없어 방문자 수를 확인할 수 없습니다."
+          },
+          "adsense": {
+            "registered": false,
+            "status": "미등록",
+            "note": "AdSense Sites에 이 사이트가 등록되어 있지 않습니다."
           }
         },
         {
@@ -352,6 +377,20 @@
             "ci": "Vercel 자동 배포",
             "ciTone": "slate",
             "ciAt": null
+          },
+          "searchConsole": {
+            "registered": false,
+            "status": "미등록",
+            "note": "Search Console에 이 사이트 속성이 없습니다."
+          },
+          "analytics": {
+            "status": "미연결",
+            "note": "GA4 속성이 없습니다(방문 집계 태그 미확인)."
+          },
+          "adsense": {
+            "registered": false,
+            "status": "미등록",
+            "note": "AdSense Sites에 이 사이트가 등록되어 있지 않습니다."
           }
         },
         {
@@ -377,6 +416,34 @@
             "ci": "Actions 없음",
             "ciTone": "slate",
             "ciAt": null
+          },
+          "searchConsole": {
+            "registered": true,
+            "property": "onulmaumtarot.kr",
+            "period": "2026-09-09~12-08",
+            "clicks": 134,
+            "impressions": 3324,
+            "ctr": "4%",
+            "avgPosition": 11.8,
+            "indexed": 136,
+            "notIndexed": 91,
+            "indexUpdated": "2026-12-07"
+          },
+          "analytics": {
+            "status": "ok",
+            "property": "maum-tarot",
+            "activeUsers28d": 365,
+            "activeUsers7d": 151,
+            "views28d": 1300,
+            "views7d": 253,
+            "views28dShort": true
+          },
+          "adsense": {
+            "registered": true,
+            "status": "Needs attention",
+            "detail": "Low value content",
+            "adsTxt": "Not found",
+            "updated": "2026-11-15"
           }
         },
         {
@@ -402,6 +469,29 @@
             "ci": "데일리 재빌드 성공",
             "ciTone": "green",
             "ciAt": "2026-12-10 14:39"
+          },
+          "searchConsole": {
+            "registered": true,
+            "property": "sajulens.kr",
+            "period": "2026-09-09~12-08",
+            "clicks": 21,
+            "impressions": 161,
+            "ctr": "13%",
+            "avgPosition": 28.8,
+            "indexed": 27,
+            "notIndexed": 34,
+            "indexUpdated": "2026-12-07"
+          },
+          "analytics": {
+            "status": "미연결",
+            "note": "이 계정의 GA4 속성은 앱(saju-*) 속성뿐이고 sajulens.kr 웹 속성이 없습니다."
+          },
+          "adsense": {
+            "registered": true,
+            "status": "Needs attention",
+            "detail": "Low value content",
+            "adsTxt": "Not found",
+            "updated": "2026-11-04"
           }
         },
         {
@@ -427,6 +517,29 @@
             "ci": "Actions 없음",
             "ciTone": "slate",
             "ciAt": null
+          },
+          "searchConsole": {
+            "registered": true,
+            "property": "pickmind.kr",
+            "period": "2026-09-09~12-08",
+            "clicks": 40,
+            "impressions": 107,
+            "ctr": "37.4%",
+            "avgPosition": 23.9,
+            "indexed": 6,
+            "notIndexed": 2,
+            "indexUpdated": "2026-12-07"
+          },
+          "analytics": {
+            "status": "미연결",
+            "note": "이 Google 계정에 GA4 속성이 없습니다."
+          },
+          "adsense": {
+            "registered": true,
+            "status": "Needs attention",
+            "detail": "Low value content",
+            "adsTxt": "Not found",
+            "updated": "2026-11-24"
           }
         }
       ]
