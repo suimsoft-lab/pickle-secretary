@@ -6,10 +6,10 @@
     "ownerShort": "성학 님",
     "location": "서울 강동구",
     "timezone": "Asia/Seoul",
-    "updatedAt": "2026-12-10T23:20:00+09:00",
+    "updatedAt": "2026-12-10T23:58:00+09:00",
     "updatedDateLabel": "2026년 12월 10일 (목)",
-    "updatedTimeLabel": "23:20",
-    "sourceNote": "2026-12-10 23시 직접 점검 — 티스토리 53건 · 어린이집 11곳 · 운영 사이트 5곳"
+    "updatedTimeLabel": "23:58",
+    "sourceNote": "2026-12-10 23:35~23:58 직접 점검 — 티스토리 53건 · 운영 사이트 5곳(구글 검색·GA4·애드센스 포함) · 어린이집 11곳"
   },
   "kpis": [
     {
@@ -18,7 +18,7 @@
       "label": "블로그 누적",
       "value": "53",
       "unit": "건",
-      "sub": "색인 51건 · 노출 194회",
+      "sub": "색인 59건 · 노출 208회 · 방문 140명",
       "tone": "cyan",
       "tab": "blog"
     },
@@ -28,7 +28,7 @@
       "label": "운영 사이트",
       "value": "5",
       "unit": "곳",
-      "sub": "5곳 모두 200 정상 · 평균 292ms",
+      "sub": "5곳 모두 200 정상 · 구글 검색 3/5 · GA4 1/5",
       "tone": "blue",
       "tab": "blog"
     },
@@ -301,10 +301,11 @@
       }
     ],
     "notices": [
-      "GA4 앱이 12-08~12-10 나흘 연속 'Loading…'에서 멈춰 최근 7일 수치를 확인하지 못했습니다(마지막 정상 12-07).",
+      "Search Console·GA4·AdSense 수치는 2026-12-10 23:35~23:58에 suimsoft 계정으로 직접 확인했습니다. 티스토리 속성은 11-16 생성이라 성과 기간이 11/16~12/8입니다.",
       "AdSense: tokenpilot.tistory.com은 신청 23일째 'Getting ready', 안내 상세 없음. 같은 계정 사이트 5곳은 'Low value content' 유지입니다.",
-      "티스토리 08시 미국 주식 글이 /45·/47·/49·/51·/53처럼 별도 회차로 계속 올라와 하루 2건 페이스입니다(누적 53건).",
-      "공개 페이지 상단에 티스토리 지면 광고(12-10 '사화특별시 할인' 카드)가 계속 노출됩니다."
+      "GA4는 12-10 23:45 정상 로딩됐습니다(티스토리 28일 활성 140명, onulmaumtarot.kr 28일 활성 365명). sajulens.kr·pickmind.kr·amirer21.github.io·eu-spoon.vercel.app은 이 계정에 GA4 속성이 없습니다.",
+      "Search Console은 onulmaumtarot.kr·sajulens.kr·pickmind.kr 3곳만 등록되어 있고, amirer21.github.io는 속성은 있으나 소유권 미인증, eu-spoon.vercel.app은 속성이 없습니다.",
+      "티스토리 08시 미국 주식 글이 /45·/47·/49·/51·/53처럼 별도 회차로 계속 올라와 하루 2건 페이스입니다(누적 53건)."
     ],
     "websites": {
       "checkedAt": "2026-12-10 23:35~23:58",
