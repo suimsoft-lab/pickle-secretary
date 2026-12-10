@@ -346,16 +346,16 @@ window.DASHBOARD_DATA = {
           "searchConsole": {
             "registered": false,
             "status": "미등록",
-            "note": "Search Console 속성 목록에 이름만 있고 소유권 확인이 안 된 상태라 성과·색인 수치를 볼 수 없습니다."
+            "note": "속성은 있으나 소유권 미인증"
           },
           "analytics": {
             "status": "미연결",
-            "note": "이 Google 계정에 GA4 속성이 없어 방문자 수를 확인할 수 없습니다."
+            "note": "이 계정에 GA4 속성 없음"
           },
           "adsense": {
             "registered": false,
             "status": "미등록",
-            "note": "AdSense Sites에 이 사이트가 등록되어 있지 않습니다."
+            "note": "AdSense 미등록"
           }
         },
         {
@@ -385,16 +385,16 @@ window.DASHBOARD_DATA = {
           "searchConsole": {
             "registered": false,
             "status": "미등록",
-            "note": "Search Console에 이 사이트 속성이 없습니다."
+            "note": "속성 없음"
           },
           "analytics": {
             "status": "미연결",
-            "note": "GA4 속성이 없습니다(방문 집계 태그 미확인)."
+            "note": "GA4 속성 없음"
           },
           "adsense": {
             "registered": false,
             "status": "미등록",
-            "note": "AdSense Sites에 이 사이트가 등록되어 있지 않습니다."
+            "note": "AdSense 미등록"
           }
         },
         {
@@ -488,7 +488,7 @@ window.DASHBOARD_DATA = {
           },
           "analytics": {
             "status": "미연결",
-            "note": "이 계정의 GA4 속성은 앱(saju-*) 속성뿐이고 sajulens.kr 웹 속성이 없습니다."
+            "note": "웹 GA4 속성 없음(앱 속성만)"
           },
           "adsense": {
             "registered": true,
@@ -536,7 +536,7 @@ window.DASHBOARD_DATA = {
           },
           "analytics": {
             "status": "미연결",
-            "note": "이 Google 계정에 GA4 속성이 없습니다."
+            "note": "이 계정에 GA4 속성 없음"
           },
           "adsense": {
             "registered": true,
