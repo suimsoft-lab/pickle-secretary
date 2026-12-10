@@ -261,10 +261,15 @@
       "<span>" + esc(blog.site ? blog.site.mode : "") + "</span></div>" +
       '<h4 class="latest-title"><a href="' + esc(latest.url) + '" target="_blank" rel="noopener">' + esc(latest.title) + "</a></h4>" +
       '<div class="latest-facts">' +
-      "<span>본문 <b>" + num(latest.chars) + "자</b></span>" +
+      (typeof latest.chars === "number" ? "<span>본문 <b>" + num(latest.chars) + "자</b></span>" : "") +
       "<span>누적 <b>" + num(blog.totalPosts) + "건</b></span>" +
       "<span>발행 검증: " + esc(latest.verified) + "</span>" +
       "</div></div></article>";
+
+    /* 운영 중인 웹 · 블로그 현황 */
+    if (blog.websites && (blog.websites.sites || []).length) {
+      html += renderWebsites(blog.websites);
+    }
 
     /* 색인 + 서치콘솔 */
     html += '<div class="grid-2">';
@@ -307,18 +312,27 @@
 
     /* GA4 + AdSense */
     html += '<div class="grid-2">';
+    var g28 = ga4.last28 || {};
+    var g7 = ga4.last7 || {};
+    var has7 = g7.activeUsers != null;
+
     html += '<div class="card">' +
       '<div class="card-head"><h3 class="card-title">GA4 방문</h3><span class="card-sub">' + esc(ga4.property) + "</span></div>" +
       '<div class="stat-grid">' +
-      '<div class="stat"><div class="stat-label">최근 28일 활성</div><div class="stat-value">' + num(ga4.last28 ? ga4.last28.activeUsers : "-") + "<small>명</small></div>" +
-      '<div class="stat-hint">조회 ' + num(ga4.last28 ? ga4.last28.views : "-") + "회 · 세션 " + num(ga4.last28 ? ga4.last28.sessions : "-") + "</div></div>" +
-      '<div class="stat"><div class="stat-label">최근 7일 활성</div><div class="stat-value">' + num(ga4.last7 ? ga4.last7.activeUsers : "-") + "<small>명</small></div>" +
-      '<div class="stat-hint">조회 ' + num(ga4.last7 ? ga4.last7.views : "-") + "회 · 세션 " + num(ga4.last7 ? ga4.last7.sessions : "-") + "</div></div>" +
+      '<div class="stat"><div class="stat-label">최근 28일 활성</div><div class="stat-value">' + num(g28.activeUsers) + "<small>명</small></div>" +
+      '<div class="stat-hint">조회 ' + num(g28.views) + "회" + (g28.sessions != null ? " · 세션 " + num(g28.sessions) : "") + "</div></div>" +
+      (has7
+        ? '<div class="stat"><div class="stat-label">최근 7일 활성</div><div class="stat-value">' + num(g7.activeUsers) + "<small>명</small></div>" +
+          '<div class="stat-hint">조회 ' + num(g7.views) + "회" + (g7.sessions != null ? " · 세션 " + num(g7.sessions) : "") + "</div></div>"
+        : '<div class="stat"><div class="stat-label">최근 7일</div><div class="stat-value" style="font-size:1.05rem">확인 불가</div>' +
+          '<div class="stat-hint">GA4 앱 로딩 실패(12-08~)</div></div>') +
       "</div>" +
-      '<dl class="kv-list" style="margin-top:12px">' +
-      '<div class="kv"><dt>28일 유입</dt><dd>Direct <b>' + num(ga4.last28 ? ga4.last28.direct : "-") + "</b> · Organic <b>" + num(ga4.last28 ? ga4.last28.organic : "-") + "</b></dd></div>" +
-      '<div class="kv"><dt>7일 유입</dt><dd>Direct <b>' + num(ga4.last7 ? ga4.last7.direct : "-") + "</b> · Organic <b>" + num(ga4.last7 ? ga4.last7.organic : "-") + "</b></dd></div>" +
-      "</dl>" +
+      ((g28.direct != null || g28.organic != null)
+        ? '<dl class="kv-list" style="margin-top:12px">' +
+          '<div class="kv"><dt>28일 유입</dt><dd>Direct <b>' + num(g28.direct) + "</b> · Organic <b>" + num(g28.organic) + "</b></dd></div>" +
+          (has7 ? '<div class="kv"><dt>7일 유입</dt><dd>Direct <b>' + num(g7.direct) + "</b> · Organic <b>" + num(g7.organic) + "</b></dd></div>" : "") +
+          "</dl>"
+        : "") +
       (ga4.note ? '<p class="card-note">' + esc(ga4.note) + "</p>" : "") +
       "</div>";
 
@@ -364,11 +378,68 @@
     host.innerHTML = html;
   }
 
+  /* --------------------------------------------------- 운영 사이트 현황 */
+  function siteRow(label, valueHtml) {
+    return '<div class="site-row"><span class="site-label">' + esc(label) + "</span>" +
+      '<span class="site-value">' + valueHtml + "</span></div>";
+  }
+
+  function renderWebsites(websites) {
+    var sites = websites.sites || [];
+    var online = sites.filter(function (site) { return site.status === 200; }).length;
+    var avg = (websites.summary && websites.summary.avgMs) || 0;
+
+    var html = '<article class="card">' +
+      '<div class="card-head"><h3 class="card-title">🌐 운영 중인 웹 · 블로그 현황</h3>' +
+      '<span class="card-sub">확인 ' + esc(websites.checkedAt) + "</span></div>" +
+      '<div class="site-summary">' +
+      '<span class="site-sum"><b>' + esc(sites.length) + "</b>곳 중 <b>" + esc(online) + "</b>곳 정상</span>" +
+      '<span class="site-sum">평균 응답 <b>' + esc(avg) + "ms</b></span>" +
+      '<span class="site-sum">접속 상태 · 응답 속도 · 최신 콘텐츠 · GitHub 배포</span>' +
+      "</div>" +
+      '<div class="site-grid">';
+
+    html += sites.map(function (site) {
+      var ok = site.status === 200;
+      var gh = site.github || {};
+      var content = site.content || {};
+      var contentHtml;
+      if (content.url) {
+        contentHtml = '<a href="' + esc(content.url) + '" target="_blank" rel="noopener">' + esc(content.title) + "</a>";
+      } else {
+        contentHtml = esc(content.title);
+      }
+      return '<div class="site">' +
+        '<div class="site-top">' +
+        '<span class="site-icon" aria-hidden="true">' + esc(site.icon || "🌐") + "</span>" +
+        '<div class="site-id"><strong>' + esc(site.name) + "</strong>" +
+        '<a class="site-host" href="' + esc(site.url) + '" target="_blank" rel="noopener">' + esc(site.host) + " ↗</a></div>" +
+        badge(site.status + " · " + site.ms + "ms", ok ? "green" : "red") +
+        "</div>" +
+        siteRow(content.label || "최신 콘텐츠", contentHtml +
+          '<span class="site-meta">' + esc(content.meta || "") + "</span>") +
+        '<div class="site-row"><span class="site-label">GitHub</span><span class="site-value">' +
+        '<span class="site-push">최근 푸시 ' + esc(gh.push || "-") + "</span>" +
+        '<span class="site-meta">' + esc(gh.commit || "") + "</span>" +
+        (gh.ci ? '<span class="site-ci">' + badge(gh.ci + (gh.ciAt ? " · " + gh.ciAt : ""), gh.ciTone || "slate", true) + "</span>" : "") +
+        "</span></div>" +
+        '<div class="site-foot"><span>' + esc(site.platform || "") + " · " + esc(site.repo) + "</span>" +
+        '<a href="' + esc(site.repoUrl) + '" target="_blank" rel="noopener">커밋 보기 →</a></div>' +
+        "</div>";
+    }).join("");
+
+    html += "</div>";
+    if (websites.note) { html += '<p class="card-note">' + esc(websites.note) + "</p>"; }
+    html += "</article>";
+    return html;
+  }
+
   /* -------------------------------------------------------------- 어린이집 */
   function renderDaycare(daycare) {
     var host = byId("body-daycare");
     var centers = daycare.centers || [];
     var account = daycare.account || {};
+    var summary = daycare.summary || {};
     var roomCount = centers.filter(function (c) {
       return c.zero && c.zero.enrolled < c.zero.capacity;
     }).length;
@@ -386,7 +457,9 @@
 
     html += '<div class="stat-grid">' +
       '<div class="stat"><div class="stat-label">추적 중</div><div class="stat-value">' + num(centers.length) + "<small>곳</small></div>" +
-      '<div class="stat-hint">명일로 ' + num(daycare.summary ? daycare.summary.myeongil : "-") + " · 진황도로 " + num(daycare.summary ? daycare.summary.jinhwang : "-") + "</div></div>" +
+      '<div class="stat-hint">명일로 ' + num(summary.myeongil) + " · 진황도로 " + num(summary.jinhwang) + "</div></div>" +
+      '<div class="stat"><div class="stat-label">대기 합계</div><div class="stat-value">' + num(summary.waitingTotal) + "<small>명</small></div>" +
+      '<div class="stat-hint">전체 연령 합산 · ' + esc(daycare.comparedTo) + " 대비</div></div>" +
       '<div class="stat"><div class="stat-label">마지막 점검</div><div class="stat-value" style="font-size:1.1rem">' + esc(daycare.checkedAt) + "</div>" +
       '<div class="stat-hint">' + esc(daycare.comparedTo) + " 대비 변동</div></div>" +
       '<div class="stat"><div class="stat-label">0세반 여유</div><div class="stat-value">' + num(roomCount) + "<small>곳</small></div>" +
@@ -411,6 +484,7 @@
       '<div class="result-line" style="margin-top:10px"><span>0세반·정원·현원은 기존 공시 기준, 대기 인원은 전체 연령 합산입니다.</span>' +
       "<span>전일 대비: ▲ 증가 · ▼ 감소</span></div>" +
       (daycare.note ? '<p class="card-note">' + esc(daycare.note) + "</p>" : "") +
+      (summary.note ? '<p class="card-sub" style="margin-top:8px">' + esc(summary.note) + "</p>" : "") +
       "</div>";
 
     host.innerHTML = html;
@@ -600,7 +674,7 @@
     html += '<div class="grid-2">';
 
     html += '<div class="card">' +
-      '<div class="card-head"><h3 class="card-title">🚶 오늘의 8,000보 코스</h3>' + badge("추천", "cyan") + "</div>" +
+      '<div class="card-head"><h3 class="card-title">🚶 오늘의 8,000보 코스</h3>' + badge(course.badge || "추천", "cyan") + "</div>" +
       '<h4 class="latest-title">' + esc(course.name) + "</h4>" +
       '<p class="card-sub" style="margin-bottom:10px">' + esc(course.subtitle) + "</p>" +
       '<div class="steps-meter"><div class="meter"><span></span></div>' +
@@ -616,7 +690,7 @@
       "</div>";
 
     html += '<div class="card">' +
-      '<div class="card-head"><h3 class="card-title">🏬 오전 실내 대안</h3>' + badge("미세먼지 나쁨", "amber") + "</div>" +
+      '<div class="card-head"><h3 class="card-title">🏬 실내 대안</h3>' + badge(indoor.badge || "실내 대안", "amber") + "</div>" +
       '<h4 class="latest-title">' + esc(indoor.name) + "</h4>" +
       '<dl class="kv-list" style="margin-top:10px">' +
       '<div class="kv"><dt>운영 시간</dt><dd><b>' + esc(indoor.hours) + "</b></dd></div>" +
@@ -667,7 +741,7 @@
         return '<div class="sched ' + esc(item.today) + '">' +
           '<span class="sched-time">' + esc(item.time) + "</span>" +
           '<span class="sched-body"><strong>' + esc(item.title) + "</strong><span>" + esc(item.detail) + "</span></span>" +
-          '<span class="sched-meta">' + badge(item.todayLabel, item.today === "done" ? "green" : "cyan") +
+          '<span class="sched-meta">' + badge(item.todayLabel, item.tone || (item.today === "done" ? "green" : "cyan")) +
           "<small>최근 실행 " + esc(item.lastRun) + "</small></span>" +
           "</div>";
       }).join("") + "</div>" +
