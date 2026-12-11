@@ -6,19 +6,19 @@
     "ownerShort": "성학 님",
     "location": "서울 강동구",
     "timezone": "Asia/Seoul",
-    "updatedAt": "2026-12-11T07:41:00+09:00",
-    "updatedDateLabel": "2026년 12월 11일 (금)",
-    "updatedTimeLabel": "07:41",
-    "sourceNote": "2026-12-11 07:33~07:41 직접 점검 — 티스토리 54건 · 운영 사이트 5곳(구글 검색·GA4·애드센스 포함) · 어린이집 11곳(12-10 수치)"
+    "updatedAt": "2026-12-12T07:58:00+09:00",
+    "updatedDateLabel": "2026년 12월 12일 (토)",
+    "updatedTimeLabel": "07:58",
+    "sourceNote": "2026-12-12 07:36~07:58 직접 점검 — 티스토리 56건 · 운영 사이트 5곳(구글 검색·GA4·애드센스 포함) · 어린이집 11곳(12-11 수치)"
   },
   "kpis": [
     {
       "id": "blog",
       "icon": "🪙",
       "label": "블로그 누적",
-      "value": "54",
+      "value": "56",
       "unit": "건",
-      "sub": "색인 59건 · 노출 208회 · 방문 151명",
+      "sub": "색인 59건 · 노출 264회 · 방문 161명",
       "tone": "cyan",
       "tab": "blog"
     },
@@ -38,7 +38,7 @@
       "label": "어린이집 추적",
       "value": "11",
       "unit": "곳",
-      "sub": "명일로 9곳 · 진황도로 2곳 · 대기 625명",
+      "sub": "명일로 9곳 · 진황도로 2곳 · 대기 627명",
       "tone": "violet",
       "tab": "daycare"
     },
@@ -48,7 +48,7 @@
       "label": "네이버페이 포인트",
       "value": "100",
       "unit": "원",
-      "sub": "12-03 확인 기준 · 조회 7일 차단",
+      "sub": "12-03 확인 기준 · 조회 8일 차단",
       "tone": "amber",
       "tab": "naver"
     },
@@ -56,9 +56,9 @@
       "id": "schedule",
       "icon": "📌",
       "label": "오늘 스케줄",
-      "value": "5",
+      "value": "6",
       "unit": "건",
-      "sub": "06:23 ~ 22:30 · 아침 브리핑 재개",
+      "sub": "06:23 브리핑 · 07:00 발행 · 22:30 손목닥터",
       "tone": "red",
       "tab": "tasks"
     }
@@ -71,51 +71,51 @@
       "mode": "자동 공개 발행 · 매일 07:00",
       "category": "가상자산 정책·세금 / 코인 뉴스 / 미국 주식"
     },
-    "totalPosts": 54,
+    "totalPosts": 56,
     "latest": {
-      "date": "2026-12-11T07:14:07+09:00",
-      "dateLabel": "2026.12.11 07:14",
-      "title": "미국 11월 CPI 3.7%·근원 2.9% 예상 부합…비트코인 4만7천달러 급락, 5만달러 회복 조건 3가지",
-      "url": "https://tokenpilot.tistory.com/54",
+      "date": "2026-12-12T07:23:07+09:00",
+      "dateLabel": "2026.12.12 07:23",
+      "title": "업비트 신규 상장 코인 왜 급락하나…'상장빔' 뒤 30일 -33% '설거지' 구조와 확인할 4가지",
+      "url": "https://tokenpilot.tistory.com/56",
       "category": "코인 뉴스",
-      "chars": 3803,
+      "chars": 3859,
       "series": "정기 실행",
-      "verified": "RSS 제목·발행 시각(07:14:07)과 공개 페이지 일치 확인"
+      "verified": "RSS 제목·발행 시각(07:23:07)과 공개 페이지 일치 확인"
     },
     "stats": [
       {
         "label": "누적 발행",
-        "value": "54",
+        "value": "56",
         "unit": "건",
-        "hint": "2026-12-11 07:14 기준 · 오늘 1건",
+        "hint": "2026-12-12 07:23 기준 · 오늘 1건",
         "trend": "up"
       },
       {
         "label": "색인된 페이지",
         "value": "59",
         "unit": "건",
-        "hint": "미색인 14건 · 12-07 보고서 기준",
+        "hint": "미색인 14건 · 12-07 보고서 기준(12-12 재확인 동일)",
         "trend": "up"
       },
       {
         "label": "검색 노출",
-        "value": "208",
+        "value": "264",
         "unit": "회",
-        "hint": "최근 3개월(11/16~12/8) · 클릭 1 · CTR 0.5%",
+        "hint": "최근 28일(11/16~12/9) · 클릭 1 · CTR 0.4%",
         "trend": "up"
       },
       {
         "label": "평균 순위",
-        "value": "15.4",
+        "value": "13.7",
         "unit": "위",
-        "hint": "최근 3개월 (12-10 15.0위)",
+        "hint": "최근 28일 (12-11 15.4위)",
         "trend": "flat"
       },
       {
         "label": "GA4 활성 사용자",
-        "value": "151",
+        "value": "161",
         "unit": "명",
-        "hint": "최근 28일 · 12-11 07:25 기준",
+        "hint": "최근 28일 · 12-12 07:50 기준",
         "trend": "up"
       }
     ],
@@ -150,15 +150,20 @@
           "count": 1
         }
       ],
-      "note": "12-07 보고서에서 색인 59건·미색인 14건으로, 12-04의 51건에서 8건 늘었습니다. 미색인 사유는 대체 페이지(정규 태그) 5·발견됨-색인 안 됨 5·robots.txt 차단 2·기타 4xx 1·크롤링됨-색인 안 됨 1입니다."
+      "note": "12-07 보고서의 색인 59건·미색인 14건이 12-12 조회에서도 그대로입니다. 미색인 사유는 대체 페이지(정규 태그) 5·발견됨-색인 안 됨 5·robots.txt 차단 2·기타 4xx 1·크롤링됨-색인 안 됨 1입니다."
     },
     "searchConsole": {
-      "period": "최근 3개월 (2026-11-16 ~ 12-08 데이터)",
+      "period": "최근 28일 (2026-11-16 ~ 12-09 데이터)",
       "clicks": 1,
-      "impressions": 208,
-      "ctr": "0.5%",
-      "avgPosition": 15.4,
+      "impressions": 264,
+      "ctr": "0.4%",
+      "avgPosition": 13.7,
       "topQueries": [
+        {
+          "query": "델 실적발표 시간",
+          "clicks": 1,
+          "impressions": 4
+        },
         {
           "query": "델 실적발표일",
           "clicks": 0,
@@ -175,14 +180,19 @@
           "impressions": 5
         },
         {
-          "query": "델 실적발표 시간",
-          "clicks": 1,
-          "impressions": 4
+          "query": "브로드컴 실적발표 시간",
+          "clicks": 0,
+          "impressions": 3
         },
         {
           "query": "dell 실적발표일",
           "clicks": 0,
           "impressions": 3
+        },
+        {
+          "query": "브로드컴 실적 발표 시간",
+          "clicks": 0,
+          "impressions": 2
         },
         {
           "query": "5월 연휴",
@@ -198,61 +208,36 @@
           "query": "한국 5월 공휴일",
           "clicks": 0,
           "impressions": 2
-        },
-        {
-          "query": "브로드컴 실적발표 한국시간",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "브로드컴 실적발표 시간",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "앤트로픽 비트코인",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "델 실적 발표",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
-          "query": "5월 25일 공휴일",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "note": "12-11 07:35 조회: 노출 194 → 208, 평균 순위 15.0 → 15.4위. 검색어가 11개에서 13개로 늘어 '브로드컴 실적발표 한국시간·시간'이 새로 잡혔습니다(각 노출 1). 클릭 1건은 11-23 델 실적 프리뷰 글 몫입니다. 데이터는 12/8까지입니다."
+      "note": "12-12 07:48 조회(상위 10개·총 14개 검색어): 28일 노출 264·클릭 1·평균 13.7위로 12-11(208·15.4위)보다 노출 56회 늘고 순위가 올랐습니다. 브로드컴 실적 관련 검색어 2개가 새로 잡혔고 데이터는 12/9까지입니다."
     },
     "ga4": {
       "property": "EZInvestDaily",
       "last28": {
-        "activeUsers": 151,
-        "views": 373,
+        "activeUsers": 161,
+        "views": 390,
         "sessions": null,
         "organic": null,
         "direct": null
       },
       "last7": {
-        "activeUsers": 52,
-        "views": 101,
+        "activeUsers": 54,
+        "views": 102,
         "sessions": null,
         "organic": null,
         "direct": null
       },
-      "note": "12-11 07:25 GA4 정상 로딩(5일 멈춤 뒤 첫 정상). 최근 28일 활성 151명·조회 373회, 최근 7일 활성 52명·조회 101회입니다. 7일 세션 채널 Direct 40·Organic Search 25·Referral 8·Organic Social 6이고, 유입원에 suimsoft-lab.github.io(비서실 대시보드) 8세션·t.co 6세션이 잡혔습니다. GA4–Search Console 속성 연결 카드는 여전히 미연결입니다."
+      "note": "12-12 07:50 GA4 정상 로딩. 최근 28일 활성 161명·조회 390회, 최근 7일 활성 54명(+12.5%)·조회 102회(+29.1%)입니다. 7일 세션 채널은 Direct 45·Organic Search 22·Organic Social 6·Referral 5이고 유입원에 daum/organic 21세션·t.co 6세션·suimsoft-lab.github.io(비서실 대시보드) 5세션이 잡혔습니다. 최근 7일 조회 상위는 홈 11·/50 9·/48 7·/32 2입니다. GA4–Search Console 연결 카드는 여전히 미연결입니다."
     },
     "adsense": {
       "site": "tokenpilot.tistory.com",
       "status": "Getting ready",
-      "days": 24,
+      "days": 25,
       "since": "2026-11-17",
       "adsTxt": "Not applicable",
-      "updated": "2026-12-11 07:25",
-      "note": "심사 신청 후 24일째 'Getting ready'이고 Status details는 비어 있습니다. 같은 계정의 다른 사이트(pickmind.kr·onulmaumtarot.kr·sajulens.kr·babyready.kr·naejipmaryeon.tistory.com) 상태도 12-11 07:25 확인분입니다.",
+      "updated": "2026-12-12 07:45",
+      "note": "심사 신청 후 25일째 'Getting ready'이고 Status details는 비어 있습니다. 같은 계정의 다른 사이트 상태도 12-12 07:45 확인분입니다.",
       "others": [
         {
           "site": "pickmind.kr",
@@ -288,6 +273,20 @@
     },
     "recentPosts": [
       {
+        "date": "2026.12.12",
+        "title": "업비트 신규 상장 코인 왜 급락하나…'상장빔' 뒤 30일 -33% '설거지' 구조와 확인할 4가지",
+        "url": "https://tokenpilot.tistory.com/56",
+        "category": "코인 뉴스",
+        "source": "정기 실행"
+      },
+      {
+        "date": "2026.12.11",
+        "title": "연준 금리 인상 4.00~4.25%와 11월 CPI 3.7%: 점도표·증시 급락 정리",
+        "url": "https://tokenpilot.tistory.com/55",
+        "category": "미국 주식",
+        "source": "정기 실행(08시)"
+      },
+      {
         "date": "2026.12.11",
         "title": "미국 11월 CPI 3.7%·근원 2.9% 예상 부합…비트코인 4만7천달러 급락, 5만달러 회복 조건 3가지",
         "url": "https://tokenpilot.tistory.com/54",
@@ -310,41 +309,27 @@
       },
       {
         "date": "2026.12.09",
-        "title": "12월 FOMC 결과 한국시간 12월 10일 오전 4시: 금리 인상 확률 95%, 점도표·워시 기자회견·CPI 체크포인트",
-        "url": "https://tokenpilot.tistory.com/51",
-        "category": "미국 주식",
-        "source": "별도 작업"
-      },
-      {
-        "date": "2026.12.09",
         "title": "디지털자산기본법 연내 통과 불투명…법안소위 상정도 못한 '거래소 지분 20%'와 12월 임시국회 일정",
         "url": "https://tokenpilot.tistory.com/50",
         "category": "가상자산 정책·세금",
         "source": "정기 실행"
-      },
-      {
-        "date": "2026.12.08",
-        "title": "테슬라 스페이스X 합병 무산에 주가 10% 급락: 8-K 공시 내용·목표주가 하향·TSLL 영향과 향후 일정",
-        "url": "https://tokenpilot.tistory.com/49",
-        "category": "미국 주식",
-        "source": "별도 작업"
       }
     ],
     "notices": [
-      "Search Console·GA4·AdSense 수치는 2026-12-11 07:25~07:41에 Google 계정으로 직접 확인했습니다. 티스토리 속성은 11-16 생성이라 성과 기간이 11/16~12/8입니다.",
-      "AdSense: tokenpilot.tistory.com은 신청 24일째 'Getting ready', 안내 상세 없음. 같은 계정 사이트 5곳은 'Low value content' 유지입니다.",
-      "GA4는 12-11 07:25 정상 로딩됐습니다(티스토리 28일 활성 151명·조회 373회, onulmaumtarot.kr 28일 활성 378명·조회 1,324회). sajulens.kr·pickmind.kr·amirer21.github.io·eu-spoon.vercel.app은 이 계정에 GA4 속성이 없습니다.",
-      "Search Console은 onulmaumtarot.kr·sajulens.kr·pickmind.kr 3곳만 소유권이 확인돼 있고, amirer21.github.io는 속성은 있으나 소유권 미인증(12-11 재확인), eu-spoon.vercel.app은 속성이 없습니다.",
-      "누적 54건은 12-11 07:00 정기 실행이 CPI 글(/54)을 공개 발행한 결과입니다. 12-11 08시대 별도 미국 주식 글은 아직 올라오지 않았습니다."
+      "Search Console·GA4·AdSense 수치는 2026-12-12 07:38~07:52에 Google 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 최근 28일(11/16~12/9) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다.",
+      "AdSense: tokenpilot.tistory.com은 신청 25일째 'Getting ready', 안내 상세 없음. 같은 계정 사이트 5곳은 'Low value content' 유지입니다.",
+      "GA4: 티스토리 28일 활성 161명·조회 390회, onulmaumtarot.kr 28일 활성 382명·조회 약 1,300회입니다. sajulens.kr·pickmind.kr·amirer21.github.io·eu-spoon.vercel.app은 이 계정에 GA4 속성이 없습니다.",
+      "Search Console은 onulmaumtarot.kr·sajulens.kr·pickmind.kr 3곳만 소유권이 확인돼 있고, amirer21.github.io는 속성은 있으나 소유권 미인증(12-12 재확인), eu-spoon.vercel.app은 속성이 없습니다.",
+      "누적 56건은 12-12 07:00 정기 실행이 업비트 신규 상장 '설거지' 구조를 다룬 글(/56)을 공개 발행한 결과입니다. 12-11 08:14에 올라온 별도 미국 주식 글(/55)도 함께 반영했습니다."
     ],
     "websites": {
-      "checkedAt": "2026-12-11 07:33",
+      "checkedAt": "2026-12-12 07:38",
       "summary": {
         "total": 5,
         "online": 5,
-        "avgMs": 420
+        "avgMs": 418
       },
-      "note": "접속 상태·응답 속도는 2026-12-11 07:33 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), Google 검색(Search Console)·방문(GA4)·애드센스 상태도 같은 날 07:25~07:41에 Google 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 Search Console 최근 3개월(9/9~12/8, 티스토리는 11/16~12/8) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다. 방문자 수는 GA4 '활성 사용자' 기준(최근 28일·7일)입니다. sajulens.kr은 페이지는 정상이나 오늘(12/11) 운세가 아직 12/10자입니다.",
+      "note": "접속 상태·응답 속도는 2026-12-12 07:38 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), Google 검색(Search Console)·방문(GA4)·애드센스 상태도 같은 날 07:38~07:52에 Google 계정으로 직접 확인했습니다. 노출·클릭·평균 순위는 Search Console 최근 3개월(티스토리는 11/16~12/9인 28일) 값이고, 색인 수치는 12/7 갱신 보고서 기준입니다. sajulens.kr은 페이지는 정상이나 오늘(12/12) 운세가 아직 12/11자입니다.",
       "sites": [
         {
           "id": "amirer21",
@@ -356,24 +341,24 @@
           "repoUrl": "https://github.com/amirer21/amirer21.github.io",
           "platform": "GitHub Pages",
           "status": 200,
-          "ms": 149,
+          "ms": 137,
           "content": {
             "label": "최신 글",
-            "title": "업무용 Gemini 에이전트 확대: Claude 연동·minis·Workspace 이용 조건",
-            "meta": "2026-12-10 08:47 발행",
-            "url": "https://amirer21.github.io/ko/2026/ai/gemini-business-agent-minis-workspace-guide/"
+            "title": "Claude Duet 대기자 명단 해제: 한국 이용 조건·Team 일정·공유 사용량",
+            "meta": "2026-12-11 08:19 발행",
+            "url": "https://amirer21.github.io/ko/2026/ai/claude-duet-korea-team-usage-guide/"
           },
           "github": {
-            "push": "2026-12-10 08:47",
-            "commit": "docs: add Gemini business agent and minis rollout guide (#183)",
+            "push": "2026-12-11 08:21",
+            "commit": "docs: add Claude Duet Korea access and shared usage guide (#184)",
             "ci": "Pages 배포 성공",
             "ciTone": "green",
-            "ciAt": "2026-12-10 08:49"
+            "ciAt": "2026-12-11 08:23"
           },
           "searchConsole": {
             "registered": false,
             "status": "미등록",
-            "note": "속성은 있으나 소유권 미인증(12-11 확인)"
+            "note": "속성은 있으나 소유권 미인증(12-12 확인)"
           },
           "analytics": {
             "status": "미연결",
@@ -395,16 +380,16 @@
           "repoUrl": "https://github.com/suimsoft-lab/eu-spoon",
           "platform": "Vercel",
           "status": 200,
-          "ms": 218,
+          "ms": 61,
           "content": {
             "label": "화면",
             "title": "비회원 시작 화면까지 정상 렌더링 (이유식 식단·기록)",
-            "meta": "2026-12-11 00:01 Vercel Web Analytics 추가 배포",
+            "meta": "2026-12-11 23:28 보호자 기록 기능 배포",
             "url": "https://eu-spoon.vercel.app/"
           },
           "github": {
-            "push": "2026-12-11 00:01",
-            "commit": "Merge PR #2 · Add Vercel Web Analytics",
+            "push": "2026-12-11 23:28",
+            "commit": "feat: UX 개선, 주간 기록 수정 연결, 커스텀 재료 추가 기능",
             "ci": "Vercel 자동 배포",
             "ciTone": "slate",
             "ciAt": null
@@ -434,7 +419,7 @@
           "repoUrl": "https://github.com/suimsoft-lab/maum-tarot",
           "platform": "Vercel · 커스텀 도메인",
           "status": 200,
-          "ms": 730,
+          "ms": 785,
           "content": {
             "label": "콘텐츠",
             "title": "2026 연말·겨울 특집 3종(결산·신년 목표·관계 정리) 노출",
@@ -451,10 +436,10 @@
           "searchConsole": {
             "registered": true,
             "property": "onulmaumtarot.kr",
-            "period": "2026-09-09~12-08",
-            "clicks": 134,
-            "impressions": 3324,
-            "ctr": "4%",
+            "period": "2026-09-10~12-09",
+            "clicks": 142,
+            "impressions": 3413,
+            "ctr": "4.2%",
             "avgPosition": 11.8,
             "indexed": 136,
             "notIndexed": 91,
@@ -463,11 +448,11 @@
           "analytics": {
             "status": "ok",
             "property": "maum-tarot",
-            "activeUsers28d": 378,
-            "activeUsers7d": 164,
-            "views28d": 1324,
-            "views7d": 296,
-            "views28dShort": false
+            "activeUsers28d": 382,
+            "activeUsers7d": 114,
+            "views28d": 1300,
+            "views7d": 191,
+            "views28dShort": true
           },
           "adsense": {
             "registered": true,
@@ -487,28 +472,28 @@
           "repoUrl": "https://github.com/suimsoft-lab/saju-web",
           "platform": "Astro · Cloudflare",
           "status": 200,
-          "ms": 345,
+          "ms": 337,
           "content": {
             "label": "운세",
-            "title": "띠별 오늘의 운세 2026년 12월 10일 (목) 그대로 — 오늘(12/11) 미갱신",
-            "meta": "07:33 확인 · 00:15 예정 재빌드 미실행",
+            "title": "띠별 오늘의 운세 2026년 12월 11일 (금) 그대로 — 오늘(12/12) 미갱신",
+            "meta": "07:38 확인 · 오늘 회차 미실행",
             "url": "https://sajulens.kr/fortune/daily/"
           },
           "github": {
             "push": "2026-11-17 21:54",
             "commit": "feat: place Coupang banner below free fortune submit button",
-            "ci": "12-10 14:39 성공 · 오늘 회차 미실행",
+            "ci": "12-11 16:35 성공 · 오늘 회차 미실행",
             "ciTone": "amber",
-            "ciAt": "2026-12-10 14:39"
+            "ciAt": "2026-12-11 16:35"
           },
           "searchConsole": {
             "registered": true,
             "property": "sajulens.kr",
-            "period": "2026-09-09~12-08",
+            "period": "2026-09-10~12-09",
             "clicks": 21,
-            "impressions": 161,
-            "ctr": "13%",
-            "avgPosition": 28.8,
+            "impressions": 159,
+            "ctr": "13.2%",
+            "avgPosition": 29.3,
             "indexed": 27,
             "notIndexed": 34,
             "indexUpdated": "2026-12-07"
@@ -535,10 +520,10 @@
           "repoUrl": "https://github.com/suimsoft-lab/PickMind",
           "platform": "정적 배포",
           "status": 200,
-          "ms": 658,
+          "ms": 772,
           "content": {
             "label": "콘텐츠",
-            "title": "'2026 한 해 결산 & 나의 마무리 유형' 테스트 노출",
+            "title": "'2026 한 해 결산 & 나의 마무리 유형' 등 테스트 노출",
             "meta": "마지막 배포 11-09 23:49",
             "url": "https://pickmind.kr/"
           },
@@ -552,11 +537,11 @@
           "searchConsole": {
             "registered": true,
             "property": "pickmind.kr",
-            "period": "2026-09-09~12-08",
+            "period": "2026-09-10~12-09",
             "clicks": 40,
-            "impressions": 107,
-            "ctr": "37.4%",
-            "avgPosition": 23.9,
+            "impressions": 105,
+            "ctr": "38.1%",
+            "avgPosition": 22.9,
             "indexed": 6,
             "notIndexed": 2,
             "indexUpdated": "2026-12-07"
@@ -578,8 +563,8 @@
   },
   "daycare": {
     "home": "서울 강동구",
-    "checkedAt": "2026-12-10 11:30",
-    "comparedTo": "2026-12-09",
+    "checkedAt": "2026-12-11 11:30",
+    "comparedTo": "2026-12-10",
     "account": {
       "registeredChildren": 0,
       "applications": 0,
@@ -589,8 +574,8 @@
       "total": 11,
       "myeongil": 9,
       "jinhwang": 2,
-      "waitingTotal": 625,
-      "note": "0세반 정원에 여유가 있는 곳 6곳: 행복한(5자리, 단 전체 16/16 만실), 길동새순(3), 구립둔촌·이루니키즈(각 2), 엔젤·구립둔촌푸르지오(각 1). 11곳 대기 합계는 625명(전일 624명)."
+      "waitingTotal": 627,
+      "note": "0세반 정원에 여유가 있는 곳 6곳: 행복한(5자리, 단 전체 16/16 만실), 길동새순(3), 구립둔촌·이루니키즈(각 2), 엔젤·구립둔촌푸르지오(각 1). 11곳 대기 합계는 627명(전일 625명)."
     },
     "centers": [
       {
@@ -628,7 +613,7 @@
         "total": {
           "capacity": 90,
           "enrolled": 74,
-          "waiting": 208,
+          "waiting": 209,
           "change": 1,
           "newSemester": 20
         }
@@ -648,8 +633,8 @@
         "total": {
           "capacity": 74,
           "enrolled": 55,
-          "waiting": 81,
-          "change": 0,
+          "waiting": 82,
+          "change": 1,
           "newSemester": 41
         }
       },
@@ -688,8 +673,8 @@
         "total": {
           "capacity": 75,
           "enrolled": 45,
-          "waiting": 46,
-          "change": 1,
+          "waiting": 45,
+          "change": -1,
           "newSemester": 30
         }
       },
@@ -709,7 +694,7 @@
           "capacity": 26,
           "enrolled": 25,
           "waiting": 86,
-          "change": -1,
+          "change": 0,
           "newSemester": 12
         }
       },
@@ -768,8 +753,8 @@
         "total": {
           "capacity": 68,
           "enrolled": 68,
-          "waiting": 81,
-          "change": 0,
+          "waiting": 82,
+          "change": 1,
           "newSemester": 0
         }
       },
@@ -806,7 +791,7 @@
         }
       }
     ],
-    "note": "12-11 11:30 점검은 07:50 현재 아직 실행 전이라 2026-12-10 11:30 점검 수치를 그대로 두었습니다. 11곳 모두 현원 변동이 없어 0세반 정보공시 수치도 그대로이고, 변동은 대기 인원뿐입니다(구립둔촌 ▲1, 예맘 ▲1, 구립둔촌푸르지오 ▼1). 행복한어린이집은 전체 16/16 만실 유지(0세반은 15/10). 대기 인원은 전체 연령 합산이며, 괄호 값은 12-09 대비 증감입니다."
+    "note": "12-11 11:30 점검은 12-12 07:36 현재 오늘(12-12) 회차가 아직 실행 전이라 2026-12-11 11:30 점검 수치를 그대로 두었습니다. 11곳 모두 현원 변동이 없어 0세반 정보공시 수치도 그대로이고, 변동은 대기 인원뿐입니다(구립둔촌 ▲1, 사랑 ▲1, 이루니키즈 ▲1, 예맘 ▼1). 행복한어린이집은 전체 16/16 만실 유지(0세반은 15/10). 대기 인원은 전체 연령 합산이며, 괄호 값은 12-10 대비 증감입니다."
   },
   "naver": {
     "points": {
@@ -820,7 +805,7 @@
     },
     "pendingConfirmations": 0,
     "lastChecked": "2026-12-03 19:01",
-    "nextCheck": "12-11 19:00 회차 예정 — 보안 확인이 남아 있으면 다시 조회하지 못합니다",
+    "nextCheck": "12-12 19:00 회차 예정 — 보안 확인이 남아 있으면 다시 조회하지 못합니다",
     "reviews": [
       {
         "product": "메가MGC커피 아메리카노(ICED)",
@@ -857,56 +842,57 @@
         "detail": "네이버플러스 멤버십 추가 384원 포함"
       }
     ],
-    "note": "포인트 기준: 구매 3,000원 이상은 텍스트 리뷰 50원, 사진·동영상 리뷰 150원. 3,000원 미만 주문은 적립 안내가 없습니다. 12-04 이후 신규 주문·배송·리뷰 상태는 확인되지 않았습니다.",
+    "note": "포인트 기준: 구매 3,000원 이상은 텍스트 리뷰 50원, 사진·동영상 리뷰 150원. 3,000원 미만 주문은 적립 안내가 없습니다. 12-11 19:00 점검에서도 보안 확인 대기로 조회하지 못했습니다.",
     "blocked": {
       "since": "2026-12-04",
-      "days": 7,
-      "message": "네이버 로그인 세션이 풀린 뒤 뜬 '영수증 보안 확인' 화면이 완료되지 않아 12-04부터 7일째 주문·리뷰 조회를 못 하고 있습니다. 앞서 열어 둔 확인 창에서 정답 입력만 마치면 밀린 내역을 바로 이어서 확인합니다."
+      "days": 8,
+      "message": "네이버 로그인 세션이 풀린 뒤 뜬 '영수증 보안 확인' 화면이 완료되지 않아 12-04부터 8일째 주문·리뷰 조회를 못 하고 있습니다. 앞서 열어 둔 확인 창에서 정답 입력만 마치면 밀린 내역을 바로 이어서 확인합니다."
     }
   },
   "health": {
-    "date": "2026-12-11",
-    "dateLabel": "2026년 12월 11일 (금)",
+    "date": "2026-12-12",
+    "dateLabel": "2026년 12월 12일 (토)",
     "weather": {
       "place": "서울 강동구",
-      "low": "3℃",
-      "high": "8℃",
-      "apparent": "4℃ (07시)",
-      "precip": "시간별 0% · 일별 요약 55%(이슬비)",
-      "sunrise": "07:35",
+      "low": "-1℃",
+      "high": "6℃",
+      "apparent": "-1℃ (06시)",
+      "precip": "전 시간대 0%",
+      "sunrise": "07:36",
       "sunset": "17:13",
-      "summary": "아침 3℃ → 낮 8℃, 낮부터 구름 조금",
+      "summary": "아침 -1℃ → 낮 6℃, 맑음 → 구름 많음",
       "dust": {
-        "level": "좋음",
-        "pm10": 10,
-        "pm25": 10,
-        "measuredAt": "07시 강동구 측정소",
-        "outlook": "PM10 10·PM2.5 10㎍/㎥ — 1시간·24시간 등급 모두 '좋음'"
+        "level": "보통",
+        "pm10": 36,
+        "pm25": 24,
+        "measuredAt": "06시 강동구 측정소",
+        "outlook": "PM10 36·PM2.5 24㎍/㎥ — PM10 24시간 등급 '좋음', PM2.5 '보통'. 오후에 확산돼 더 깨끗해집니다."
       },
-      "advice": "오늘은 아침 3℃에서 낮 8℃까지 오르고 낮부터 맑아집니다. 오전에는 약한 빗방울 가능성과 살얼음이 있어 09시 이후 출발이 좋고, 미세먼지는 '좋음'이라 8,000보 걷기에 무리 없습니다."
+      "advice": "지난달 29일 이후 13일 만의 영하권 아침이라 빙판길·도로 살얼음이 있습니다. 아침보다 12~15시(4~6℃)에 걷는 것이 좋고, 강수 0%·미세먼지 '보통'이라 8,000보 걷기에 무리 없습니다."
     },
     "course": {
-      "name": "송파둘레길 3코스 (탄천길)",
-      "subtitle": "종합운동장역 4번 출구 → 삼성교 → 잠실유수지공원 400m 전 반환",
+      "name": "중랑천 장안벚꽃길",
+      "subtitle": "장한평역 4번 출구 → 군자교 → 장평교 → 장안교 건너 반대편 제방으로 복귀",
       "steps": 8000,
-      "distance": "왕복 약 6.2km · 약 1시간 35분 (전체 7.4km는 약 9,500보·1시간 50분)",
-      "open": "상시 개방 둔치 산책로 · 별도 입장료 없음",
-      "access": "중앙보훈병원역 9호선 급행 3정거장·12분 → 종합운동장역, 댁에서 총 약 30분",
+      "distance": "약 6.8km · 약 8,500보 · 1시간 40분 내외 (공식 구간 3.5km·1시간, 단축 4.0km·5,000보, 연장 7.8km·9,500보)",
+      "open": "이용시간 제한 없음(24시간 개방) · 입장료 없음 · 토요일 정상",
+      "access": "5호선 둔촌동역 → 장한평역 24분(환승 없음) → 4번 출구에서 군자교까지 도보 13분",
       "highlights": [
-        "광평교~삼성교 구간은 자전거 통행 제한(보행 전용)이라 걸어가기 쾌적",
-        "생태경관보전지역급 경관 · 전망대 3곳 · 꼬마물떼새·중대백로 등 조류 관찰",
-        "평지 제방 둔치길이라 부담 적음 (송파구 문화관광 공식 안내)"
+        "서울시 테마산책길 '장안벚꽃길' — 군자교~장안교~휘경빗물펌프장, 탄성 포장이라 무릎 부담이 적음",
+        "장평교 인근 맨발 황톳길(건식 250m·습식 300m)과 벚꽃길 북카페, 구간마다 운동기구",
+        "아침 영하권이라 제방 그늘·교량 밑 결빙 주의 — 12~15시(4~6℃)가 걷기 가장 좋음",
+        "구간에 매점·식수대가 없어 물은 지참 (유모차·휠체어 이용 가능, 반려견 목줄 시 가능)"
       ],
-      "mapUrl": "https://maps.google.com/?cid=17623666948840236525",
-      "badge": "오늘 09시 이후 추천"
+      "mapUrl": "https://gil.seoul.go.kr/trail/view.do?key=2405200010&sc_trailSeCd=SE004&sc_trailSn=39",
+      "badge": "오늘 12~15시 추천"
     },
     "indoor": {
       "name": "잠실 롯데월드몰",
       "hours": "10:30 ~ 22:00",
-      "access": "잠실역 8호선 지하 1층 직결 · 코스 종점(잠실유수지공원)에서 가까움",
-      "reason": "비가 오거나 미세먼지가 나쁠 때 쓸 실내 대안입니다(오늘 대기질은 '좋음').",
+      "access": "잠실역 8호선 지하 1층 직결",
+      "reason": "비가 오거나 미세먼지가 나쁠 때 쓸 실내 대안입니다(오늘 강수 0%·미세먼지 '보통').",
       "badge": "실내 대안",
-      "advice": "오늘은 오후 맑음 예보라 실외 코스로 충분합니다."
+      "advice": "오늘은 실외 코스로 충분합니다. 다만 빙판길이 걱정되면 오후 시간대를 고르세요."
     },
     "wrist": {
       "time": "22:30",
@@ -915,30 +901,40 @@
       "expiry": "당일 자정 소멸",
       "note": "오늘 22:30 알림이 예정돼 있습니다. 8,000보를 채우셨다면 자정 전에 손목닥터9988에서 100p를 받아 두세요. 자정이 지나면 사라집니다."
     },
-    "note": "날씨·대기질은 2026-12-11 07:33 조회 기준입니다. 날씨 Apple Weather, 대기질 AirKorea(한국환경공단) 07시 관측."
+    "note": "날씨·대기질은 2026-12-12 06:23 아침 브리핑 조회 기준입니다. 날씨 Apple Weather, 대기질 AirKorea(한국환경공단) 06시 관측."
   },
   "schedule": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "items": [
       {
         "time": "06:23",
         "title": "☀️ 아침 브리핑",
-        "detail": "날씨·대기질·오늘 일정·챙길 것 브리핑 (사흘 멈춤 뒤 재개)",
+        "detail": "날씨·대기질·오늘 일정·8천보 코스 브리핑(중랑천 장안벚꽃길)",
         "today": "done",
         "todayLabel": "오늘 완료",
         "tone": "green",
-        "lastRun": "2026-12-11 06:23",
+        "lastRun": "2026-12-12 06:23",
         "action": "☀️ 아침 브리핑"
       },
       {
         "time": "07:00",
         "title": "🪙 티스토리 블로그 자동 발행",
-        "detail": "SEO 글 1건 공개 발행(54호 · CPI 글)",
+        "detail": "SEO 글 1건 공개 발행(56호 · 업비트 상장 '설거지' 구조)",
         "today": "done",
         "todayLabel": "오늘 완료",
         "tone": "green",
-        "lastRun": "2026-12-11 07:14",
+        "lastRun": "2026-12-12 07:23",
         "action": "🪙 티스토리 암호화폐 블로그 자동 운영"
+      },
+      {
+        "time": "07:30",
+        "title": "🖥️ 비서실 대시보드 갱신",
+        "detail": "사이트 5곳·블로그·어린이집·날씨 최신화 후 GitHub Pages 배포",
+        "today": "done",
+        "todayLabel": "오늘 완료",
+        "tone": "green",
+        "lastRun": "2026-12-12 07:58",
+        "action": "🖥️ 비서실 대시보드 일일 갱신"
       },
       {
         "time": "11:30",
@@ -947,7 +943,7 @@
         "today": "upcoming",
         "todayLabel": "11:30 예정",
         "tone": "cyan",
-        "lastRun": "2026-12-10 11:30",
+        "lastRun": "2026-12-11 11:30",
         "action": "🏫 명일로 어린이집 대기 현황 점검"
       },
       {
@@ -967,7 +963,7 @@
         "today": "upcoming",
         "todayLabel": "22:30 예정",
         "tone": "cyan",
-        "lastRun": "2026-12-10 22:34",
+        "lastRun": "2026-12-11 22:32",
         "action": "🏃 손목닥터9988 포인트 적립 알림"
       }
     ]
@@ -980,7 +976,7 @@
       "tab": "blog",
       "due": null,
       "status": "확인 필요",
-      "detail": "07:33 기준 /fortune/daily/ 제목이 '2026년 12월 10일 (목)' 그대로입니다. 'Daily fortune rebuild'는 12-10 14:39 성공이 마지막이고 오늘(00:15 예정) 회차가 아직 돌지 않았습니다. 최근 실행이 7~14시간씩 지연되는 패턴이라 오늘 늦게 반영될 수 있습니다."
+      "detail": "07:38 기준 /fortune/daily/ 제목이 '2026년 12월 11일 (금)' 그대로입니다. 'Daily fortune rebuild'는 12-11 16:35 성공이 마지막이고 오늘 회차가 아직 돌지 않았습니다. 최근 실행이 7~14시간씩 늦게 도는 패턴이라 오늘 늦게 반영될 수 있습니다."
     },
     {
       "id": "naver-security",
@@ -989,7 +985,7 @@
       "tab": "naver",
       "due": null,
       "status": "필요",
-      "detail": "12-04에 올려 둔 확인 창이 끝나지 않아 19:00 주문·리뷰 점검이 7일째 멈춰 있습니다. 정답 입력만 마치면 밀린 내역을 바로 확인합니다."
+      "detail": "12-04에 올려 둔 확인 창이 끝나지 않아 19:00 주문·리뷰 점검이 8일째 멈춰 있습니다. 정답 입력만 마치면 밀린 내역을 바로 확인합니다."
     },
     {
       "id": "child-register",
@@ -1016,7 +1012,7 @@
       "tab": "blog",
       "due": null,
       "status": "대기",
-      "detail": "GA4 홈의 연결 권장 카드가 계속 노출됩니다(미연결). Admin → Search Console 통합에서 약 1분이면 됩니다."
+      "detail": "GA4 홈의 Search Console 연결 권장 카드가 EZInvestDaily·maum-tarot 두 속성에 계속 노출됩니다(미연결). Admin → Search Console 통합에서 속성별로 약 1분이면 됩니다."
     },
     {
       "id": "adsense-review",
@@ -1025,7 +1021,7 @@
       "tab": "blog",
       "due": null,
       "status": "검토 중",
-      "detail": "tokenpilot.tistory.com · 2026-11-17 신청 후 24일째 'Getting ready'입니다."
+      "detail": "tokenpilot.tistory.com · 2026-11-17 신청 후 25일째 'Getting ready'입니다."
     },
     {
       "id": "amirer-sc",
@@ -1034,7 +1030,7 @@
       "tab": "blog",
       "due": null,
       "status": "대기",
-      "detail": "속성은 만들어져 있지만 12-11 재확인에도 소유권이 인증되지 않아 검색 성과가 잡히지 않습니다(HTML 파일 인증 방식)."
+      "detail": "속성은 만들어져 있지만 12-12 재확인에도 소유권이 인증되지 않아 검색 성과가 잡히지 않습니다(HTML 파일 인증 방식)."
     },
     {
       "id": "pickmind-ads",
@@ -1091,9 +1087,9 @@
     },
     {
       "icon": "🚶",
-      "label": "잠실유수지공원",
-      "sub": "오늘 걷기 코스 · 지도",
-      "url": "https://maps.google.com/?cid=17623666948840236525"
+      "label": "장안벚꽃길",
+      "sub": "오늘 걷기 코스 · 서울시 안내",
+      "url": "https://gil.seoul.go.kr/trail/view.do?key=2405200010&sc_trailSeCd=SE004&sc_trailSn=39"
     }
   ],
   "footer": {
@@ -1113,6 +1109,10 @@
       {
         "time": "내일 06:23",
         "label": "아침 브리핑"
+      },
+      {
+        "time": "내일 07:00",
+        "label": "티스토리 블로그 자동 발행"
       }
     ],
     "note": "이 페이지는 data/dashboard.json 하나만 갱신하면 내용이 바뀌는 정적 대시보드입니다. 매일 07:30 정기 액션이 자동 갱신합니다."

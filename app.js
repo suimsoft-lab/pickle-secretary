@@ -750,7 +750,7 @@
       '<div class="course-list" style="margin-top:10px">' + (course.highlights || []).map(function (item) {
         return '<span class="highlight-tag">· ' + esc(item) + "</span>";
       }).join(" ") + "</div>" +
-      (course.mapUrl ? '<p style="margin-top:12px"><a class="highlight-tag" href="' + esc(course.mapUrl) + '" target="_blank" rel="noopener">🗺️ 카카오맵에서 보기</a></p>' : "") +
+      (course.mapUrl ? '<p style="margin-top:12px"><a class="highlight-tag" href="' + esc(course.mapUrl) + '" target="_blank" rel="noopener">🗺️ 코스 안내 보기</a></p>' : "") +
       "</div>";
 
     html += '<div class="card">' +
