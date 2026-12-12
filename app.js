@@ -404,8 +404,8 @@
 
     if (ga.status === "ok") {
       gaMain = "28일 " + num(ga.activeUsers28d) + "명";
-      gaSub = "7일 " + num(ga.activeUsers7d) + "명" +
-        (ga.views28d != null ? " · 조회 " + (ga.views28dShort ? "약 " : "") + num(ga.views28d) + "회" : "");
+      gaSub = (ga.views28d != null ? "조회 " + (ga.views28dShort ? "약 " : "") + num(ga.views28d) + "회 · " : "") +
+        "7일 " + num(ga.activeUsers7d) + "명";
     } else {
       gaMain = '<span class="perf-off">' + esc(ga.status || "미연결") + "</span>";
       gaSub = esc(ga.note || "");

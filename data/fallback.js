@@ -361,7 +361,7 @@ window.DASHBOARD_DATA = {
           "searchConsole": {
             "registered": false,
             "status": "미등록",
-            "note": "속성은 있으나 소유권 미인증(12-12 확인)"
+            "note": "속성은 있으나 소유권 미인증(12-13 확인)"
           },
           "analytics": {
             "status": "미연결",
@@ -485,7 +485,7 @@ window.DASHBOARD_DATA = {
           "github": {
             "push": "2026-11-17 21:54",
             "commit": "feat: place Coupang banner below free fortune submit button",
-            "ci": "12-13 06:27 수동 재실행 성공 · 정기 크론 00:15 미실행",
+            "ci": "수동 재실행 성공 · 정기 크론 00:15 미실행",
             "ciTone": "green",
             "ciAt": "2026-12-13 06:27"
           },
@@ -1034,11 +1034,11 @@ window.DASHBOARD_DATA = {
       "tab": "blog",
       "due": null,
       "status": "대기",
-      "detail": "속성은 만들어져 있지만 12-12 재확인에도 소유권이 인증되지 않아 검색 성과가 잡히지 않습니다(HTML 파일 인증 방식)."
+      "detail": "속성은 만들어져 있지만 12-13 재확인에도 소유권이 인증되지 않아 검색 성과가 잡히지 않습니다(HTML 파일 인증 방식)."
     },
     {
       "id": "pickmind-ads",
-      "title": "사이트 3곳 Ads.txt 'Not found'",
+      "title": "사이트 5곳 Ads.txt 'Not found' · Low value content",
       "tone": "amber",
       "tab": "blog",
       "due": null,
