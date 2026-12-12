@@ -340,7 +340,9 @@
       '<div class="card-head"><h3 class="card-title">AdSense 심사</h3>' + badge(ads.status, "amber") + "</div>" +
       '<dl class="kv-list">' +
       '<div class="kv"><dt>사이트</dt><dd><b>' + esc(ads.site) + "</b></dd></div>" +
-      '<div class="kv"><dt>신청 후</dt><dd><b>' + num(ads.days) + "일째</b> (" + esc(ads.since) + ")</dd></div>" +
+      (ads.result
+        ? '<div class="kv"><dt>심사 결과</dt><dd><b>' + esc(ads.result) + "</b> (" + esc(ads.since) + " 신청)</dd></div>"
+        : '<div class="kv"><dt>신청 후</dt><dd><b>' + num(ads.days) + "일째</b> (" + esc(ads.since) + ")</dd></div>") +
       (ads.publisherId ? '<div class="kv"><dt>게시자 ID</dt><dd><code>' + esc(ads.publisherId) + "</code></dd></div>" : "") +
       '<div class="kv"><dt>Ads.txt</dt><dd>' + esc(ads.adsTxt) + "</dd></div>" +
       '<div class="kv"><dt>상태 갱신</dt><dd>' + esc(ads.updated) + "</dd></div>" +
