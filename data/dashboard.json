@@ -212,7 +212,7 @@
       "note": "12-15 07:36 조회: 28일 노출 277·클릭 1·평균 14.2위로 12-14와 같은 값이고 데이터 기간만 12/12까지로 하루 늘었습니다. 상위 검색어 10개도 종전과 같습니다."
     },
     "ga4": {
-      "property": "EZInvestDaily",
+      "property": "EZInvestDaily · 12-14 값(12-15 로딩 실패)",
       "last28": {
         "activeUsers": 185,
         "views": 425,
@@ -230,7 +230,8 @@
       "note": "12-15 07:41~07:46 GA4가 'Loading…'에서 멈춰 보고서를 열지 못했습니다(07:15 티스토리 점검에서도 'Unknown error loading report'). 아래 수치는 12-14 07:20·08:00에 확인한 마지막 값이며 오늘 값이 아닙니다 — 최근 28일 활성 185명·조회 425회, 최근 7일 활성 71명·조회 119회. GA4–Search Console 연결 카드는 여전히 미연결입니다.",
       "stale": true,
       "checkedAt": "2026-12-14 08:00",
-      "status": "로딩 실패"
+      "status": "로딩 실패",
+      "propertyName": "EZInvestDaily"
     },
     "adsense": {
       "site": "tokenpilot.tistory.com",
