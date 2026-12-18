@@ -1,0 +1,543 @@
+#!/usr/bin/env python3
+"""2026-12-19(토) 비서실 대시보드 일일 갱신 패치.
+
+dashboard.json 을 읽어 오늘 확인한 값으로 갱신합니다.
+실행: python3 tools/patch_2026_12_19.py && python3 tools/sync_fallback.py
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "data" / "dashboard.json"
+
+
+def main() -> int:
+    data = json.loads(SRC.read_text(encoding="utf-8"))
+
+    # ---------- meta ----------
+    meta = data["meta"]
+    meta["updatedAt"] = "2026-12-19T07:52:00+09:00"
+    meta["updatedDateLabel"] = "2026년 12월 19일 (토)"
+    meta["updatedTimeLabel"] = "07:52"
+    meta["sourceNote"] = (
+        "2026-12-19 07:37~07:52 직접 점검 — 티스토리 70건 · 운영 사이트 5곳(사주 오늘 자 반영) · "
+        "Search Console·AdSense·GA4 조회 · 어린이집 11곳(12-18 수치) · 맑음 -5~1℃ · 홍제천 코스"
+    )
+
+    # ---------- kpis ----------
+    kpis = {k["id"]: k for k in data["kpis"]}
+    kpis["blog"]["value"] = "70"
+    kpis["blog"]["sub"] = "색인 84건 · 노출 377회 · 방문 270명(12-19 확인)"
+    kpis["sites"]["sub"] = "5곳 모두 200 정상 · 사주 운세 오늘 자 반영"
+    kpis["daycare"]["sub"] = "명일로 9곳 · 진황도로 2곳 · 대기 617명"
+    kpis["naver"]["sub"] = "12-03 확인 기준 · 조회 16일 차단"
+    kpis["schedule"]["sub"] = "06:30 브리핑 · 07:14 발행 · 22:30 손목닥터"
+
+    # ---------- blog ----------
+    blog = data["blog"]
+    blog["totalPosts"] = 70
+    blog["latest"] = {
+        "date": "2026-12-19T07:13:57+09:00",
+        "dateLabel": "2026.12.19 07:14",
+        "title": "일본은행 금리 인상 1.50% 31년 만에 최고…엔화 160엔대, 비트코인·이더리움은 왜 올랐나",
+        "url": "https://tokenpilot.tistory.com/73",
+        "category": "코인 뉴스",
+        "series": "정기 실행",
+        "verified": "RSS 제목·발행 시각(07:13:57)·관리자 글 70건과 공개 페이지 일치 확인",
+    }
+
+    stats = {s["label"]: s for s in blog["stats"]}
+    stats["누적 발행"]["value"] = "70"
+    stats["누적 발행"]["hint"] = "2026-12-19 07:14 기준 · 오늘 1건(12-18 별도 1건 포함)"
+    stats["색인된 페이지"]["value"] = "84"
+    stats["색인된 페이지"]["hint"] = "미색인 14건 · 12-14 갱신 보고서(12-19 확인)"
+    stats["검색 노출"]["value"] = "377"
+    stats["검색 노출"]["hint"] = "최근 3개월(11/16~12/16) · 클릭 4 · CTR 1.1%"
+    stats["평균 순위"]["value"] = "12.8"
+    stats["평균 순위"]["hint"] = "최근 3개월 (12-18 12.9 → 12.8)"
+    stats["평균 순위"]["trend"] = "up"
+    stats["GA4 활성 사용자"]["value"] = "270"
+    stats["GA4 활성 사용자"]["hint"] = "최근 28일 · 07:16 조회(7일 137명·조회 165회)"
+
+    blog["indexing"]["note"] = (
+        "12-14 갱신 보고서에서 색인 84건·미색인 14건으로 늘었습니다(12-11 보고서 65·15). "
+        "미색인 사유는 대체 페이지(정규 태그) 5·발견됨-색인 안 됨 5·크롤링됨-색인 안 됨 1·"
+        "robots.txt 차단 2·기타 4xx 1이고, 12-19 07:16 조회에서도 같은 값이었습니다."
+    )
+
+    sc = blog["searchConsole"]
+    sc["period"] = "최근 3개월 (2026-11-16 ~ 12-16 데이터)"
+    sc["clicks"] = 4
+    sc["impressions"] = 377
+    sc["ctr"] = "1.1%"
+    sc["avgPosition"] = 12.8
+    sc["topQueries"] = [
+        {"query": "델 실적발표 시간", "clicks": 1, "impressions": 4},
+        {"query": "델 실적발표일", "clicks": 0, "impressions": 24},
+        {"query": "델 실적 발표 시간", "clicks": 0, "impressions": 6},
+        {"query": "마이크론 실적 발표 시간", "clicks": 0, "impressions": 6},
+        {"query": "dell 실적 발표 시간", "clicks": 0, "impressions": 5},
+        {"query": "브로드컴 실적발표 시간", "clicks": 0, "impressions": 4},
+        {"query": "오라클 실발 날짜", "clicks": 0, "impressions": 3},
+        {"query": "브로드컴 실적 발표 시간", "clicks": 0, "impressions": 3},
+        {"query": "dell 실적발표일", "clicks": 0, "impressions": 3},
+        {"query": "업비트 상장빔", "clicks": 0, "impressions": 2},
+    ]
+    sc["note"] = (
+        "12-19 07:16 조회: 최근 3개월 노출 377·클릭 4·CTR 1.1%·평균 12.8위 — 12-18(359·3·0.8%·12.9)보다 "
+        "노출 18건·클릭 1건 늘고 평균 순위는 0.1단 올랐습니다. 데이터 구간이 12/16까지로 하루 늘었고 "
+        "클릭 4건째가 발생했습니다. 상위 검색어에 '마이크론 실적 발표 시간'(6회)·'업비트 상장빔'(2회)이 "
+        "새로 잡혔습니다."
+    )
+
+    ga = blog["ga4"]
+    ga["property"] = "EZInvestDaily · 12-19 조회"
+    ga["last28"] = {"activeUsers": 270, "views": 452, "sessions": None, "organic": None, "direct": None}
+    ga["last7"] = {"activeUsers": 137, "views": 165, "sessions": None, "organic": None, "direct": None}
+    ga["note"] = (
+        "12-19 07:16 GA4 정상 로딩(4일 연속). 최근 28일 활성 270명·이벤트 1.5K·조회 452회"
+        "(12-18 263·458), 최근 7일 활성 137명(+153.7%)·조회 165회(+61.8%)·이벤트 617(+84.2%). "
+        "7일 세션 채널은 Direct 108(+140.0%)·Organic Search 40(+81.8%)·Referral 5·Organic Social 2이고, "
+        "소스는 (direct)/(none) 108·daum/organic 35·suimsoft-lab.github.io/referral 5·google/organic 3·"
+        "t.co/referral 2·bing/organic 1입니다. GA4–Search Console 속성 연결은 계속 미연결입니다."
+    )
+    ga["stale"] = False
+    ga["checkedAt"] = "2026-12-19 07:16"
+    ga["status"] = "정상"
+
+    ads = blog["adsense"]
+    ads["days"] = 6
+    ads["note"] = (
+        "12-12 19:04 'Needs attention · Low value content'를 확인한 뒤 12-13 09:28 성학 님 지시로 "
+        "고정 페이지·공지를 보강하고 재심사를 요청해 'Getting ready'로 돌아갔습니다. 12-19 07:16·07:45 "
+        "재확인에도 사이트 목록의 상태·Ads.txt(Not applicable)·마지막 업데이트(12-13 09:28)가 그대로이고 "
+        "결과는 아직 없습니다(6일 경과, 이전 신청은 25일 소요). 같은 계정 다른 사이트 5곳도 상태 변동이 없습니다."
+    )
+
+    blog["recentPosts"] = [
+        {
+            "date": "2026.12.19",
+            "title": "일본은행 금리 인상 1.50% 31년 만에 최고…엔화 160엔대, 비트코인·이더리움은 왜 올랐나",
+            "url": "https://tokenpilot.tistory.com/73",
+            "category": "코인 뉴스",
+            "source": "정기 실행",
+        },
+        {
+            "date": "2026.12.18",
+            "title": "마이크론 실적 발표 결과: 매출 636억 달러로 예상 상회했지만 시간외 6.8% 하락한 이유",
+            "url": "https://tokenpilot.tistory.com/72",
+            "category": "미국 주식",
+            "source": "12-18 08:18 별도 작업",
+        },
+        {
+            "date": "2026.12.18",
+            "title": "비트코인 4만6천달러 회복·이더리움 10% 급등…'숏 스퀴즈' 반등, ETF 5일 순유출과 오늘 일본은행이 변수",
+            "url": "https://tokenpilot.tistory.com/71",
+            "category": "코인 뉴스",
+            "source": "정기 실행",
+        },
+        {
+            "date": "2026.12.17",
+            "title": "AMD 주가 급등 이유: 트럼프 시진핑 반도체 수출 확대 발언에 9% 상승, 러트닉 청문회가 다음 변수",
+            "url": "https://tokenpilot.tistory.com/70",
+            "category": "미국 주식",
+            "source": "12-17 08:13 별도 작업",
+        },
+        {
+            "date": "2026.12.17",
+            "title": "미국 11월 소매판매 보합·통제군 0.7%…1월 금리 인상 80.4%·달러지수 106.65에 비트코인 4만2천달러 저점 후 반등",
+            "url": "https://tokenpilot.tistory.com/69",
+            "category": "코인 뉴스",
+            "source": "정기 실행",
+        },
+        {
+            "date": "2026.12.16",
+            "title": "엔비디아 주가 하락 이유 5가지: 고점 대비 반토막, 119달러 52주 최저와 앞으로 볼 일정",
+            "url": "https://tokenpilot.tistory.com/68",
+            "category": "미국 주식",
+            "source": "12-16 08:14 별도 작업",
+        },
+        {
+            "date": "2026.12.16",
+            "title": "비트코인 4만5천달러, 근원 PPI 0.4%·달러지수 106이 눌렀다…원·달러 1,344원과 4만달러 지지선",
+            "url": "https://tokenpilot.tistory.com/67",
+            "category": "코인 뉴스",
+            "source": "정기 실행",
+        },
+        {
+            "date": "2026.12.15",
+            "title": "오라클 실적 발표 결과(12월 15일 한국시간): 매출 EPS 예상 상회, RPO는 6,380억 달러로 감소",
+            "url": "https://tokenpilot.tistory.com/66",
+            "category": "미국 주식",
+            "source": "12-15 08:11 별도 작업",
+        },
+    ]
+
+    blog["notices"] = [
+        "Search Console·AdSense는 2026-12-19 07:16~07:46에 Google 계정으로 직접 확인했습니다. 티스토리 노출·클릭·평균 순위는 최근 3개월(11/16~12/16) 값이고, 색인 수치는 12/14 갱신 보고서(84/14) 기준입니다. 사이트 3곳의 노출·클릭은 최근 3개월(9/17~12/16) 값입니다.",
+        "AdSense: tokenpilot.tistory.com은 12-13 09:28 재심사 요청 후 'Getting ready(Review requested)'가 유지되고 있고 결과는 아직 없습니다(6일 경과). 같은 계정 사이트 6곳 중 승인(Ready)된 곳은 아직 없습니다.",
+        "GA4: 12-19 07:16~07:46 정상 로딩. 최근 28일 활성 270명·조회 452회(7일 137명·165회), onulmaumtarot.kr 28일 활성 447명·조회 약 1.1K(7일 137명·350회)까지 확인했습니다. sajulens.kr은 12-18 PR #4로 사이트에 GA4 태그가 추가됐지만 이 계정의 GA4 계정 3개에 사주렌즈 웹 속성·스트림이 없어 수치가 잡히지 않습니다. pickmind.kr·amirer21.github.io·eu-spoon.vercel.app은 이 계정에 GA4 속성이 없습니다.",
+        "Search Console은 onulmaumtarot.kr·sajulens.kr·pickmind.kr 3곳만 소유권이 확인돼 있고(3개월 클릭 164·노출 3,762·평균 11.7 / 21·172·25.4 / 39·106·23.4), amirer21.github.io는 속성 목록에는 있으나 12-19 조회에서도 '접근 권한 없음'이었습니다. eu-spoon.vercel.app은 속성이 없습니다. 12-19 00:58 sajulens.kr·onulmaumtarot.kr에 Search Console 인증 파일이 추가돼 정상 응답(200)합니다.",
+        "누적 70건은 12-19 07:14 정기 실행이 일본은행 금리 인상 1.50% 결과·엔화·비트코인·이더리움 글(/73)을 공개 발행한 결과입니다. 12-18 08:18 별도 경로로 올라온 마이크론 실적 발표 결과 글(/72)도 함께 반영했습니다.",
+        "sajulens.kr/fortune/daily/는 12-19 07:38 현재 '2026년 12월 19일 (토)' 정묘일 운세가 정상 반영됐습니다. 04:43 정기 재빌드가 예정(00:15 KST)보다 4시간 28분 늦게 성공했고, 지시대로 수동 재빌드는 하지 않았습니다. saju-web PR #4(GA4 측정·사업자 정보)는 12-18 23:22 머지돼 사이트에 GA4 태그가 붙었습니다.",
+    ]
+
+    # ---------- websites ----------
+    websites = blog["websites"]
+    websites["checkedAt"] = "2026-12-19 07:37"
+    websites["summary"] = {"total": 5, "online": 5, "avgMs": 482}
+    websites["note"] = (
+        "접속 상태·응답 속도는 2026-12-19 07:37~07:38 KST에 직접 조회한 값이고(리다이렉트 포함·1회 측정), "
+        "Google 검색(Search Console)·애드센스·GA4도 같은 날 07:16~07:46에 Google 계정으로 직접 확인했습니다. "
+        "노출·클릭·평균 순위는 최근 3개월(티스토리는 11/16~12/16 데이터, 사이트는 9/17~12/16) 값이고, "
+        "색인 수치는 12/14 갱신 보고서 기준입니다. "
+        "5곳 모두 HTTP 200으로 응답했고 sajulens.kr의 오늘의 운세도 12-19(토) 정묘일 자로 반영됐습니다. "
+        "amirer21.github.io에는 12-18 08:16 새 글(Claude Quick Write)이 올라왔고, sajulens.kr·onulmaumtarot.kr에는 "
+        "12-19 00:58 Search Console 인증 파일이 추가됐습니다. sajulens.kr은 GA4 태그(PR #4)가 붙었지만 이 계정의 "
+        "GA4에는 아직 속성이 보이지 않습니다. sajulens.kr 노출은 169→172·평균 26.0→25.4위, onulmaumtarot.kr "
+        "3,710→3,762(클릭 162→164), pickmind.kr는 39·106 그대로입니다."
+    )
+
+    sites = {s["id"]: s for s in websites["sites"]}
+
+    am = sites["amirer21"]
+    am["status"] = 200
+    am["ms"] = 142
+    am["content"] = {
+        "label": "최신 글",
+        "title": "Claude Quick Write 베타: Windows·Mac 음성 입력 설정과 업무 활용 기준",
+        "meta": "2026-12-18 08:16 푸시·배포(#191)",
+        "url": "https://amirer21.github.io/ko/2026/ai/claude-quick-write-desktop-guide/",
+    }
+    am["github"] = {
+        "push": "2026-12-18 08:16",
+        "commit": "docs: add Claude Quick Write desktop voice input guide (#191)",
+        "ci": "Pages 배포 성공",
+        "ciTone": "green",
+        "ciAt": "2026-12-18 08:16",
+    }
+    am["searchConsole"] = {
+        "registered": False,
+        "status": "미등록",
+        "note": "속성은 목록에 있으나 12-19 조회에서도 접근 권한 없음(소유권 미인증)",
+    }
+
+    eu = sites["euspoon"]
+    eu["status"] = 200
+    eu["ms"] = 120
+    eu["content"]["meta"] = "2026-12-19 07:38 확인 · 마지막 배포 12-13 00:37"
+
+    ta = sites["tarot"]
+    ta["status"] = 200
+    ta["ms"] = 1013
+    ta["content"] = {
+        "label": "콘텐츠",
+        "title": "무료 연애 타로·오늘의 타로 메인 화면과 결산·신년 특집 노출",
+        "meta": "2026-12-19 07:38 확인 · 마지막 푸시 12-19 00:58(Search Console 인증 파일)",
+        "url": "https://www.onulmaumtarot.kr/",
+    }
+    ta["github"] = {
+        "push": "2026-12-19 00:58",
+        "commit": "chore: add Google Search Console verification file",
+        "ci": "Vercel 자동 배포",
+        "ciTone": "slate",
+        "ciAt": None,
+    }
+    ta["searchConsole"] = {
+        "registered": True,
+        "property": "onulmaumtarot.kr",
+        "period": "2026-09-17~12-16",
+        "clicks": 164,
+        "impressions": 3762,
+        "ctr": "4.4%",
+        "avgPosition": 11.7,
+        "indexed": 133,
+        "notIndexed": 94,
+        "indexUpdated": "2026-12-14",
+    }
+    ta["analytics"] = {
+        "status": "ok",
+        "property": "maum-tarot",
+        "activeUsers28d": 447,
+        "activeUsers7d": 137,
+        "views28d": "1.1K",
+        "views7d": 350,
+        "views28dShort": True,
+        "note": "12-19 07:45 조회 — 28일 활성 447명(+54.1%)·조회 약 1.1K(-34.2%), 7일 활성 137명·조회 350회(12-18 146·363에서 감소). GA4 화면이 조회수를 '1.1K'로 반올림해 표시합니다.",
+        "asOf": "2026-12-19 07:45 조회",
+    }
+
+    sa = sites["sajulens"]
+    sa["status"] = 200
+    sa["ms"] = 353
+    sa["content"] = {
+        "label": "운세",
+        "title": "띠별 오늘의 운세 2026년 12월 19일 (토) 정상 반영 — 정묘일",
+        "meta": "07:38 확인 · 04:43 정기 재빌드 성공(예정 00:15보다 4시간 28분 지연)",
+        "url": "https://sajulens.kr/fortune/daily/",
+    }
+    sa["github"] = {
+        "push": "2026-12-19 00:58",
+        "commit": "PR #4 GA4 측정·사업자 정보 머지 + Search Console 인증 파일",
+        "ci": "12-19 04:43 정기 실행 성공 · 오늘 자 반영",
+        "ciTone": "green",
+        "ciAt": "2026-12-19 04:43",
+    }
+    sa["searchConsole"] = {
+        "registered": True,
+        "property": "sajulens.kr",
+        "period": "2026-09-17~12-16",
+        "clicks": 21,
+        "impressions": 172,
+        "ctr": "12.2%",
+        "avgPosition": 25.4,
+        "indexed": 27,
+        "notIndexed": 33,
+        "indexUpdated": "2026-12-14",
+    }
+    sa["analytics"] = {
+        "status": "미연결",
+        "note": "12-18 23:22 PR #4로 GA4 측정 태그가 사이트에 붙었지만(12-19 확인), 이 계정의 GA4 속성 목록에는 사주렌즈 웹 속성·스트림이 없어 수치가 잡히지 않습니다.",
+    }
+
+    pi = sites["pickmind"]
+    pi["status"] = 200
+    pi["ms"] = 783
+    pi["content"] = {
+        "label": "콘텐츠",
+        "title": "'PickMind 심리 테스트' 메인과 결산·연애 테스트 노출",
+        "meta": "2026-12-19 07:38 확인 · 마지막 푸시 12-18 01:38(PR #1 머지)",
+        "url": "https://pickmind.kr/",
+    }
+    pi["github"] = {
+        "push": "2026-12-18 01:38",
+        "commit": "PR #1 모바일 시작 버튼·검색 제목·퀴즈 퍼널 머지 (Update README.md)",
+        "ci": "Actions 없음",
+        "ciTone": "slate",
+        "ciAt": None,
+    }
+    pi["searchConsole"] = {
+        "registered": True,
+        "property": "pickmind.kr",
+        "period": "2026-09-17~12-16",
+        "clicks": 39,
+        "impressions": 106,
+        "ctr": "36.8%",
+        "avgPosition": 23.4,
+        "indexed": 6,
+        "notIndexed": 2,
+        "indexUpdated": "2026-12-14",
+    }
+
+    # ---------- daycare ----------
+    dc = data["daycare"]
+    dc["checkedAt"] = "2026-12-18 11:5x"
+    dc["comparedTo"] = "2026-12-17"
+    dc["summary"]["waitingTotal"] = 617
+    dc["summary"]["note"] = (
+        "0세반 정원에 여유가 있는 곳 6곳: 행복한(5자리, 단 전체 16/16 만실), 길동새순(3), "
+        "구립둔촌·이루니키즈(각 2), 엔젤·구립둔촌푸르지오(각 1). 11곳 대기 합계는 617명(전일 619명)."
+    )
+    waiting = {
+        "엔젤어린이집": (32, 0),
+        "구립둔촌어린이집": (206, -1),
+        "사랑어린이집": (80, -1),
+        "행복한어린이집": (14, 0),
+        "예맘어린이집": (37, 0),
+        "구립둔촌푸르지오어린이집": (87, 0),
+        "길동새순어린이집": (17, 0),
+        "구립길동어린이집": (62, 0),
+        "이루니키즈어린이집": (81, 0),
+        "아기랑놀이랑어린이집": (0, 0),
+        "이큐어린이집": (1, 0),
+    }
+    for c in dc["centers"]:
+        w, ch = waiting[c["name"]]
+        c["total"]["waiting"] = w
+        c["total"]["change"] = ch
+    dc["note"] = (
+        "12-18 11:5x 점검(금요일)이 마지막 확인분입니다. 아이사랑 입소대기 신청 페이지의 지역 선택 위젯이 "
+        "작동하지 않아(12-17 배포 sub.js 이후 오류로 보임) 유보통합포털에서 11곳 정원·현원을, 아이사랑 "
+        "정보공개를 매일 동기화하는 맘맵(기준일 2026-12-18)에서 입소대기를 확인했습니다. 두 출처의 정원·현원은 "
+        "11곳 모두 일치하며 12-17 값과 같습니다. 11곳 모두 현원 변동이 없어 정보공시 0세반 재확인은 생략했고"
+        "(엔젤 6/5·구립둔촌 6/4·사랑 9/9 만실·행복한 15/10·예맘 12/12 만실·둔촌푸르지오 6/5·길동새순 9/6·"
+        "구립길동 6/6 만실·이루니키즈 6/4), 대기 변동은 구립둔촌 207→206(▼1)·사랑 81→80(▼1)로 합계 "
+        "619→617(▼2)입니다. 신학기 모집 인원은 오늘 아이사랑 오류로 확인하지 못해 12-17 값 그대로입니다. "
+        "행복한어린이집은 전체 16/16 만실 유지(0세반 15/10)입니다. 대기 인원은 전체 연령 합산입니다."
+    )
+
+    # ---------- naver ----------
+    nv = data["naver"]
+    nv["lastChecked"] = "2026-12-03 19:01"
+    nv["blocked"]["days"] = 16
+    nv["blocked"]["message"] = (
+        "네이버 로그인 세션이 풀린 뒤 뜬 '영수증 보안 확인' 화면이 완료되지 않아 12-04부터 16일째 "
+        "주문·리뷰 조회를 못 하고 있습니다. 앞서 열어 둔 확인 창에서 정답 입력만 마치면 밀린 내역을 바로 이어서 확인합니다."
+    )
+    nv["note"] = (
+        "포인트 기준: 구매 3,000원 이상은 텍스트 리뷰 50원, 사진·동영상 리뷰 150원. 3,000원 미만 주문은 적립 안내가 없습니다. "
+        "12-18 19:00 점검도 보안 확인 대기로 조회하지 못했습니다(마지막 확인 12-03 19:01)."
+    )
+
+    # ---------- health ----------
+    h = data["health"]
+    h["date"] = "2026-12-19"
+    h["dateLabel"] = "2026년 12월 19일 (토)"
+    h["weather"] = {
+        "place": "서울 강동구",
+        "low": "-5℃",
+        "high": "1℃",
+        "apparent": "-5℃ (06:23)",
+        "precip": "하루 0% · 전 시간대 0%",
+        "sunrise": "07:40",
+        "sunset": "17:15",
+        "summary": "대체로 맑음→흐림, -5~1℃ · 순간풍속 35~45km/h 강풍 주의 · 강수 없음",
+        "dust": {
+            "level": "좋음",
+            "pm10": 20,
+            "pm25": 12,
+            "measuredAt": "06시 강동구 측정소",
+            "outlook": "PM10 20·PM2.5 12㎍/㎥ — 1시간·24시간 등급 모두 '좋음'. 국립환경과학원 05시 예보는 오늘·내일 전 권역 '좋음'(청정 북풍 유입), 주간예보(12-18 17:30 발표)는 12-21(월) 서울 '낮음' 전망.",
+        },
+        "advice": "현재(06:23) -4℃·체감 -5℃의 영하권이고, 기상청 05시 예보에 오늘 서울·경기도에 순간풍속 35~45km/h(10~12m/s) 강풍이 부는 곳이 있어 장갑·목도리·바람막이가 필요합니다. 강수 확률은 전 시간대 0%, 미세먼지는 '좋음'입니다. 서울·강동구에 발효 중인 기상특보는 없습니다(기상청 04:40 '최근 발표 특보 없음', 06:23 확인).",
+    }
+    h["course"] = {
+        "name": "서울둘레길 테마산책길 홍제천 (사천교 → 홍지문)",
+        "subtitle": "가좌역(경의·중앙선) 4번 출구 → 사천교 → 연가교 → 홍남교 → 홍연2교 → 폭포마당 → 홍은대교 → 옥천암 → 홍지문",
+        "steps": 8000,
+        "distance": "공식 6.12km(약 2시간·초급·사계절) → 약 8,000보 내외 · 홍제폭포·온실돔 경유",
+        "open": "상시 개방(이용시간 제한 없음) · 무료 · 유모차·휠체어 가능(반려견 목줄) · 홍제폭포 연중무휴 08:00~21:00 · 동절기 온실돔 09:00~20:00(12월~2027년 3월 말) · 음악분수는 겨울 미운영 · 주차장·매점 없음",
+        "access": "집→둔촌동역 도보 9분 → 둔촌동역 5호선→왕십리→경의·중앙선 가좌역 4번 출구 총 69분 · 중앙보훈병원역 9호선→노량진→용산→가좌역 총 62분 · 가좌역 4번 출구에서 사천교까지 약 100m · 귀가 홍지문→1711번·5호선 약 75분",
+        "highlights": [
+            "서울특별시 서울둘레길 공식 코스(6.12km·약 2시간·초급·사계절)로 홍제천 물길과 홍제폭포, 옥천암, 홍지문을 잇는 구간입니다.",
+            "높이 25m·폭 60m 홍제폭포가 연중무휴 08:00~21:00 가동되고, 폭포 앞 동절기 온실돔(09:00~20:00)에서 추위를 피해 쉴 수 있습니다.",
+            "공식 경로는 사천교→연가교→홍남교→홍연2교→폭포마당→홍은대교→옥천암→홍지문 순서입니다.",
+            "오늘은 -5~1℃·강수 0%·미세먼지 '좋음'이지만 순간풍속 35~45km/h 강풍이 있어 낮 12~15시(기온 -1~1℃)에 걷는 편이 좋습니다.",
+            "주차장·매점·식수대는 따로 없으니 물·간식을 챙기고, 일몰이 17:15라 해 지기 전 하산을 계획하세요.",
+        ],
+        "mapUrl": "https://maps.google.com/?cid=14337015528316479589",
+        "badge": "오늘 추천 · 영하 산책",
+    }
+    h["indoor"] = {
+        "name": "홍제폭포 동절기 온실돔(카페폭포 수변테라스)",
+        "hours": "매일 09:00~20:00 · 12월~2027년 3월 말 운영 · 무료(산책로 상시 개방)",
+        "access": "홍제천 산책로 폭포마당(홍제폭포 앞) · 가좌역 4번 출구에서 사천교 진입 후 폭포마당까지 약 2km",
+        "reason": "영하권 강풍 날씨라 폭포 앞 온실돔에서 따뜻하게 쉬며 홍제폭포를 조망할 수 있는 실내 구간입니다.",
+        "badge": "동절기 온실돔",
+        "advice": "기온이 -5~1℃·순간풍속 35~45km/h라 장갑·목도리·바람막이를 챙기시고, 낮 12~15시에 출발해 6.12km(약 8,000보)를 걷는 편이 좋습니다. 미세먼지는 '좋음'이라 공기 걱정은 적습니다.",
+    }
+    h["wrist"]["note"] = (
+        "오늘 22:30 알림이 예정돼 있습니다. 홍제천 코스 6.12km(약 8,000보 환산)로 8,000보에 닿는 코스이니, "
+        "자정 전에 손목닥터9988에서 100p를 받아 두세요. 자정이 지나면 사라집니다."
+    )
+    h["note"] = (
+        "날씨·대기질은 2026-12-19 06:23 아침 브리핑 조회 기준입니다. 날씨 Apple Weather, 대기질 AirKorea 06시 "
+        "관측·강동구 측정소, 특보·예보는 기상청·국립환경과학원 확인. 코스 정보·거리·운영 시간은 서울특별시 "
+        "서울둘레길 공식 페이지와 서대문구 안내로 확인했고, 출발·귀가 시간은 Google Maps 경로 기준입니다."
+    )
+
+    # ---------- schedule ----------
+    sch = data["schedule"]
+    sch["date"] = "2026-12-19"
+    items = {i["action"]: i for i in sch["items"]}
+    b = items["☀️ 아침 브리핑"]
+    b["detail"] = "날씨·대기질·오늘 일정·8천보 코스(홍제천 테마산책길) 브리핑"
+    b["today"] = "done"
+    b["todayLabel"] = "오늘 완료"
+    b["tone"] = "green"
+    b["lastRun"] = "2026-12-19 06:30"
+
+    t = items["🪙 티스토리 암호화폐 블로그 자동 운영"]
+    t["detail"] = "SEO 글 1건 공개 발행(70호 · 일본은행 금리 인상 1.50% 결과·엔화·비트코인)"
+    t["today"] = "done"
+    t["todayLabel"] = "오늘 완료"
+    t["tone"] = "green"
+    t["lastRun"] = "2026-12-19 07:14"
+
+    d = items["🖥️ 비서실 대시보드 일일 갱신"]
+    d["detail"] = "사이트 5곳·블로그·어린이집·날씨 최신화 후 GitHub Pages 배포"
+    d["today"] = "done"
+    d["todayLabel"] = "오늘 완료"
+    d["tone"] = "green"
+    d["lastRun"] = "2026-12-19 07:52"
+
+    k = items["🏫 명일로 어린이집 대기 현황 점검"]
+    k["today"] = "upcoming"
+    k["todayLabel"] = "11:30 예정"
+    k["tone"] = "cyan"
+    k["lastRun"] = "2026-12-18 11:5x"
+
+    n = items["🛍️ 네이버 주문 점검"]
+    n["detail"] = "영수증 보안 확인 대기로 12-04부터 조회 못 함(16일째)"
+    n["today"] = "blocked"
+    n["todayLabel"] = "조회 차단"
+    n["tone"] = "amber"
+    n["lastRun"] = "2026-12-18 19:05"
+
+    w = items["🏃 손목닥터9988 포인트 적립 알림"]
+    w["today"] = "upcoming"
+    w["todayLabel"] = "22:30 예정"
+    w["tone"] = "cyan"
+    w["lastRun"] = "2026-12-18 22:35"
+
+    # ---------- tasks ----------
+    tasks = {t["id"]: t for t in data["tasks"]}
+    tasks["adsense-review"]["detail"] = (
+        "12-12 19:04 'Low value content' 미승인 확인 → 12-13 09:28 고정 페이지·공지 보강 후 재심사 요청. "
+        "12-19 07:16·07:45 재확인에도 'Getting ready · Review requested'가 유지되고 결과는 없습니다"
+        "(6일 경과, 이전 신청은 25일 소요)."
+    )
+    tasks["naver-security"]["detail"] = (
+        "12-04에 열린 확인 창이 끝나지 않아 19:00 주문·리뷰 점검이 16일째 멈춰 있습니다. "
+        "정답 입력만 마치면 밀린 내역을 바로 확인합니다."
+    )
+    tasks["ga4-sc"]["detail"] = (
+        "GA4 보고서는 12-19에도 정상 로딩됐지만(4일 연속), Search Console 연결 권장 카드는 EZInvestDaily·maum-tarot 두 속성에 계속 미연결로 떠 있습니다."
+    )
+    tasks["amirer-sc"]["detail"] = (
+        "속성은 Search Console 목록에 있지만 12-19 조회에서도 '접근 권한 없음'이라 검색 성과가 잡히지 않습니다(HTML 파일 인증 방식)."
+    )
+    tasks["sajulens-ga4"] = {
+        "id": "sajulens-ga4",
+        "title": "sajulens.kr GA4 속성 확인",
+        "tone": "slate",
+        "tab": "blog",
+        "due": None,
+        "status": "대기",
+        "detail": (
+            "12-18 23:22 saju-web PR #4 머지로 sajulens.kr 페이지에 GA4 측정 태그가 붙었지만, "
+            "이 Google 계정의 GA4 계정 3개·속성 어디에도 사주렌즈 웹 속성·스트림이 보이지 않아 수치가 잡히지 않습니다. "
+            "측정 ID가 어느 계정 속성인지 확인이 필요합니다."
+        ),
+    }
+    data["tasks"] = [tasks[k] for k in [
+        "adsense-review", "naver-security", "child-register", "review-mega",
+        "ga4-sc", "amirer-sc", "sajulens-ga4", "pickmind-ads",
+    ]]
+
+    # ---------- links ----------
+    for link in data["links"]:
+        if link["label"] == "구리 동구릉":
+            link["icon"] = "💧"
+            link["label"] = "홍제천 테마산책길"
+            link["sub"] = "오늘 걷기 코스 · 지도"
+            link["url"] = "https://maps.google.com/?cid=14337015528316479589"
+
+    # ---------- footer ----------
+    data["footer"]["nextUpdates"] = [
+        {"time": "오늘 11:30", "label": "어린이집 대기 현황 점검"},
+        {"time": "오늘 19:00", "label": "네이버 주문·리뷰 점검(조회 차단)"},
+        {"time": "오늘 22:30", "label": "손목닥터9988 포인트 알림"},
+        {"time": "내일 06:23", "label": "아침 브리핑"},
+        {"time": "내일 07:00", "label": "티스토리 블로그 자동 발행"},
+    ]
+
+    SRC.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("dashboard.json 갱신 완료 (2026-12-19)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
